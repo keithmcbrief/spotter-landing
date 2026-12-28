@@ -1,448 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cold Email ROI Calculator | Spotter Digital</title>
-<meta name="description" content="See how many qualified calls your cold email system books each quarter, and the new revenue that follows.">
-
-<!-- Favicon -->
-<link rel="icon" type="image/png" sizes="32x32" href="assets/spotter-brand-kit/favicon/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/spotter-brand-kit/favicon/favicon-16x16.png">
-<link rel="shortcut icon" href="assets/spotter-brand-kit/favicon/favicon.ico">
-<meta name="theme-color" content="#004f4d">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-<style>
-  :root{
-    --brand:#004f4d; --navy:#003837; --deep:#00302f;
-    --ink:#202020; --steel:#5f5f5f; --mist:#f4f4f4; --line:#e2e2e2;
-    --d-line:rgba(255,255,255,.14);
-    --sans:'Switzer','Inter',system-ui,-apple-system,sans-serif;
-    --mono:'Chivo Mono',ui-monospace,'SF Mono',monospace;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{
-    font-family:var(--sans); color:var(--ink); background:#fff;
-    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
-    overflow-x:hidden;
-  }
-  ::selection{background:var(--brand);color:#fff}
-
-  /* ---------- shared design-system bits (from index.html) ---------- */
-  .vk-display{font-family:var(--sans);font-weight:500;letter-spacing:-.04em;line-height:1.0;color:var(--ink)}
-  .vk-display em{font-style:normal;color:var(--brand)}
-  .vk-mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:-.02em}
-  .vk-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
-    border-radius:2px;padding:7px 12px;font-family:var(--mono);
-    font-size:clamp(10px,.82vw,12px);text-transform:uppercase;letter-spacing:.02em;
-    line-height:1;color:var(--ink)}
-  .vk-pill .dot{width:7px;height:7px;background:var(--brand);flex:none}
-  .vk-pill.live .dot{animation:pulse 2.4s ease-in-out infinite}
-  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
-  .vk-pill-light{border-color:rgba(255,255,255,.32);color:#fff}
-  .vk-pill-light .dot{background:#fff}
-  .vk-btn{position:relative;display:inline-flex;align-items:center;gap:9px;overflow:hidden;
-    border-radius:2px;padding:10px 16px;font-family:var(--sans);font-weight:500;
-    font-size:clamp(12px,1vw,14px);letter-spacing:-.01em;text-decoration:none;
-    transition:color .3s,border-color .3s,box-shadow .3s}
-  .vk-btn::before{content:"";position:absolute;left:0;right:0;bottom:0;height:100%;z-index:0;
-    background:var(--btn-fill,var(--navy));transform:translateY(101%);
-    transition:transform .42s cubic-bezier(.45,.05,.2,1)}
-  .vk-btn:hover::before{transform:translateY(0)}
-  .vk-btn span,.vk-btn svg{position:relative;z-index:2}
-  .vk-btn svg{transition:transform .3s}
-  .vk-btn:hover svg{transform:translate(2px,-2px)}
-  .vk-btn-blue{background:var(--brand);color:#fff;--btn-fill:var(--navy)}
-  .vk-btn-light{background:#fff;color:var(--brand);border:1px solid #fff;--btn-fill:var(--brand)}
-  .vk-btn-light:hover{color:#fff;border-color:var(--brand)}
-
-  /* orchestrated page-load reveal */
-  @keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-  .anim{opacity:0;animation:riseIn .6s cubic-bezier(.2,.7,.2,1) forwards}
-  .d1{animation-delay:.04s}.d2{animation-delay:.12s}.d3{animation-delay:.2s}
-  @media (prefers-reduced-motion:reduce){.anim{opacity:1;animation:none}}
-
-  /* ---------- shell ---------- */
-  .wrap{
-    position:relative; min-height:100dvh; display:flex; flex-direction:column;
-    padding:clamp(14px,2.2vh,26px) clamp(16px,3.5vw,52px);
-    background-image:
-      linear-gradient(to right,rgba(0,56,55,.045) 1px,transparent 1px),
-      linear-gradient(to bottom,rgba(0,56,55,.045) 1px,transparent 1px);
-    background-size:clamp(36px,4vw,64px) clamp(36px,4vw,64px);
-  }
-  .wrap::before{
-    content:""; position:absolute; inset:0; pointer-events:none;
-    background:radial-gradient(120% 80% at 50% -10%, transparent 52%, #fff 100%),
-               radial-gradient(60% 50% at 50% 0%, rgba(0,79,77,.06), transparent 70%);
-  }
-  .wrap>*{position:relative;z-index:1}
-
-  /* ---------- top bar ---------- */
-  .topbar{
-    display:flex; align-items:center; justify-content:space-between; gap:16px;
-    padding-bottom:clamp(10px,1.6vh,16px); border-bottom:1px solid var(--line);
-  }
-  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
-  .brand img{width:clamp(28px,2.5vw,34px);height:clamp(28px,2.5vw,34px);object-fit:contain;
-    transition:transform .3s cubic-bezier(.16,1,.3,1)}
-  .brand:hover img{transform:translateY(-2px)}
-  .brand b{font-weight:700;text-transform:uppercase;font-size:clamp(14px,1.3vw,17px);
-    letter-spacing:-.01em;line-height:1;color:var(--ink)}
-  .topbar-r{display:inline-flex;align-items:center;gap:clamp(12px,1.4vw,20px)}
-  .topbar-tag{font-family:var(--mono);font-size:clamp(9px,.78vw,10.5px);
-    letter-spacing:.2em;text-transform:uppercase;color:var(--steel)}
-
-  /* ---------- intro ---------- */
-  .intro{padding:clamp(10px,1.8vh,22px) 0 clamp(8px,1.4vh,16px)}
-  .intro .vk-pill{margin-bottom:clamp(8px,1.4vh,14px)}
-  h1{font-family:var(--sans);font-weight:500;letter-spacing:-.04em;line-height:1.0;
-    font-size:clamp(2rem,4.6vw,3.6rem);color:var(--ink)}
-  h1 em{font-style:normal;color:var(--brand)}
-  .intro p{font-weight:400;color:var(--steel);max-width:46ch;line-height:1.5;
-    font-size:clamp(13px,1.05vw,16px);margin-top:clamp(7px,1.1vh,11px)}
-
-  /* ---------- main grid ---------- */
-  .grid{flex:1;display:grid;grid-template-columns:minmax(300px,1.05fr) minmax(360px,1.5fr);
-    gap:clamp(16px,1.8vw,28px);align-items:stretch;min-height:0}
-
-  .panel{border-radius:2px;position:relative}
-
-  /* inputs panel (light) */
-  .inputs{background:#fff;border:1px solid var(--line);
-    padding:clamp(18px,2.4vh,28px) clamp(18px,1.8vw,30px);
-    display:flex;flex-direction:column;gap:clamp(10px,1.3vh,16px)}
-  .field-list{display:flex;flex-direction:column;flex:1;justify-content:space-between;
-    gap:clamp(5px,.7vh,11px)}
-  .field{display:grid;grid-template-columns:1fr auto;align-items:center;
-    gap:8px 14px;padding-bottom:clamp(5px,.7vh,11px);border-bottom:1px solid var(--line)}
-  .field:last-child{border-bottom:none;padding-bottom:0}
-  .field label{font-weight:500;font-size:clamp(12.5px,1vw,14.5px);letter-spacing:-.01em;color:var(--ink)}
-  .field .hint{grid-column:1/2;font-size:clamp(10.5px,.82vw,12px);color:var(--steel);
-    font-weight:400;line-height:1.35;margin-top:2px}
-  .control{position:relative;justify-self:end;width:clamp(108px,9vw,138px)}
-  .control input,.control select{
-    width:100%;font-family:var(--sans);font-weight:600;font-size:clamp(13px,1.05vw,15px);
-    color:var(--ink);text-align:right;background:var(--mist);
-    border:1px solid var(--line);border-radius:2px;padding:9px 12px;outline:none;
-    transition:border-color .2s,box-shadow .2s;-moz-appearance:textfield;appearance:none}
-  .control input::-webkit-outer-spin-button,.control input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-  .control.pre input{padding-left:24px;text-align:right}
-  .control.suf input{padding-right:26px}
-  .control select{text-align:left;cursor:pointer;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23004f4d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;background-position:right 11px center;padding-right:30px}
-  .control input:focus,.control select:focus{border-color:var(--brand);
-    box-shadow:0 0 0 3px rgba(0,79,77,.14)}
-  .affix{position:absolute;top:50%;transform:translateY(-50%);font-weight:600;
-    font-size:clamp(13px,1.05vw,15px);color:var(--steel);pointer-events:none}
-  .affix.pre{left:12px}
-  .affix.suf{right:12px}
-
-  /* results panel (dark teal) */
-  .results{background:var(--navy);color:#fff;overflow:hidden;
-    padding:clamp(18px,2.4vh,30px) clamp(20px,2vw,34px);
-    display:flex;flex-direction:column;gap:clamp(10px,1.4vh,18px);
-    box-shadow:0 40px 80px -50px rgba(0,56,55,.6)}
-  .results::before{content:"";position:absolute;inset:0;pointer-events:none;
-    background:repeating-linear-gradient(to bottom,transparent 0 78px,rgba(255,255,255,.02) 78px 79px)}
-  .results::after{content:"";position:absolute;top:-30%;right:-10%;width:55%;height:80%;
-    pointer-events:none;background:radial-gradient(circle,rgba(0,79,77,.55),transparent 65%);filter:blur(20px)}
-  .results>*{position:relative;z-index:1}
-
-  /* hero number */
-  .hero .cap{font-family:var(--mono);font-size:clamp(9px,.78vw,10.5px);letter-spacing:.2em;
-    text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:clamp(2px,.6vh,6px)}
-  .hero .num{font-family:var(--sans);font-weight:500;letter-spacing:-.04em;line-height:.95;
-    font-size:clamp(3rem,7.2vw,5.6rem);font-variant-numeric:tabular-nums;color:#fff;
-    transition:opacity .18s}
-  .hero .num.flash{opacity:.5}
-  .hero .sub{font-family:var(--mono);font-size:clamp(10px,.82vw,12px);letter-spacing:.04em;
-    color:rgba(255,255,255,.62);margin-top:clamp(4px,.8vh,8px)}
-
-  hr.rule{border:none;border-top:1px solid var(--d-line);margin:0}
-
-  /* pipeline strip */
-  .pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;
-    gap:clamp(3px,.5vw,9px)}
-  .pipe .node{display:flex;flex-direction:column;gap:3px}
-  .pipe .node .v{font-family:var(--sans);font-weight:500;letter-spacing:-.03em;
-    font-size:clamp(1.3rem,2.2vw,2rem);line-height:1;font-variant-numeric:tabular-nums}
-  .pipe .node .k{font-family:var(--mono);font-size:clamp(8px,.7vw,9.5px);letter-spacing:.14em;
-    text-transform:uppercase;color:rgba(255,255,255,.5)}
-  .pipe .arr{color:rgba(255,255,255,.35);display:grid;place-items:center}
-  .pipe .arr svg{width:clamp(14px,1.2vw,18px);height:auto}
-
-  /* over time */
-  .over .cap,.metrics .cap{font-family:var(--mono);font-size:clamp(8.5px,.72vw,10px);
-    letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45);
-    margin-bottom:clamp(6px,1vh,10px)}
-  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(7px,.8vw,12px)}
-  .chip{border:1px solid var(--d-line);border-radius:2px;padding:clamp(8px,1.1vh,13px) clamp(8px,.9vw,14px);
-    background:rgba(255,255,255,.03);transition:border-color .25s,transform .25s}
-  .chip:hover{border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
-  .chip .t{font-family:var(--mono);font-size:clamp(8px,.68vw,9.5px);letter-spacing:.16em;
-    text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:5px}
-  .chip .a{font-family:var(--sans);font-weight:500;letter-spacing:-.03em;
-    font-size:clamp(1.05rem,1.9vw,1.7rem);line-height:1;font-variant-numeric:tabular-nums}
-
-  /* metrics footer */
-  .metrics{margin-top:auto}
-  .metrics .row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,22px)}
-  .metric{display:flex;flex-direction:column;gap:3px}
-  .metric .k{font-family:var(--mono);font-size:clamp(8.5px,.72vw,10px);letter-spacing:.14em;
-    text-transform:uppercase;color:rgba(255,255,255,.5)}
-  .metric .v{font-family:var(--sans);font-weight:500;letter-spacing:-.03em;
-    font-size:clamp(1.4rem,2.4vw,2.1rem);line-height:1;font-variant-numeric:tabular-nums}
-  .metric .v.pos{color:#7fb8b2}
-  .metric .v.muted{color:rgba(255,255,255,.4)}
-
-  /* ---------- responsive ---------- */
-  @media (min-width:901px) and (min-height:640px){
-    body{overflow:hidden}
-    .wrap{height:100dvh}
-  }
-  /* short laptops (e.g. 1366x768): claw back vertical space */
-  @media (min-width:901px) and (max-height:850px){
-    .wrap{padding-top:clamp(7px,1vh,12px);padding-bottom:clamp(7px,1vh,12px)}
-    .topbar{padding-bottom:clamp(6px,1vh,11px)}
-    .intro{padding:clamp(4px,.8vh,9px) 0 clamp(3px,.6vh,7px)}
-    .intro .vk-pill{margin-bottom:clamp(5px,.9vh,9px)}
-    h1{font-size:clamp(1.9rem,3.4vw,2.7rem)}
-    .intro p{font-size:clamp(12px,.92vw,13.5px);line-height:1.4;margin-top:4px;max-width:54ch}
-    .hero .num{font-size:clamp(2.4rem,4.4vw,3.4rem)}
-    .results{gap:clamp(5px,.8vh,11px)}
-    .inputs{gap:clamp(5px,.8vh,11px)}
-    .field-list{gap:clamp(2px,.35vh,6px)}
-    .field{padding-bottom:clamp(2px,.35vh,6px)}
-    .field .hint{font-size:clamp(10px,.76vw,11.5px);line-height:1.3;margin-top:1px}
-  }
-  @media (max-width:900px){
-    .grid{grid-template-columns:1fr;gap:16px}
-    .results{order:-1}
-    h1{font-size:clamp(2rem,8vw,2.8rem)}
-    .control{width:clamp(120px,40vw,160px)}
-  }
-  @media (max-width:640px){
-    .topbar-tag{display:none}
-  }
-  @media (max-width:560px){
-    .pipe .node .v{font-size:1.5rem}
-  }
-</style>
-</head>
-<body>
-  <div class="wrap">
-    <!-- top bar -->
-    <header class="topbar">
-      <a class="brand" href="/">
-        <img src="assets/spotter-mark.png" alt="Spotter Digital">
-        <b>Spotter Digital</b>
-      </a>
-      <div class="topbar-r">
-        <span class="topbar-tag">Revenue Leak Estimator</span>
-        <a href="index.html#book-call" class="vk-btn vk-btn-blue">
-          <span>Book a free strategy call</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cold Email ROI Calculator | Spotter Digital</title>
+    <meta name="description" content="Estimate calls, new clients and revenue from cold email using your own campaign numbers.">
+    <link rel="canonical" href="https://www.spotterdigital.ai/roi-calculator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.spotterdigital.ai/roi-calculator.html">
+    <meta property="og:title" content="Cold Email ROI Calculator | Spotter Digital">
+    <meta property="og:description" content="Estimate booked sales calls, deals and revenue from your B2B outreach.">
+    <meta property="og:image" content="https://www.spotterdigital.ai/assets/spotter-social.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Spotter B2B lead generation, illustrated with a lighthouse overlooking a bay.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#f9f7ef">
+    <link rel="icon" type="image/svg+xml" href="assets/spotter-brand-kit/logo/v3/spotter-icon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/spotter-brand-kit/favicon/v3/icon-32.png">
+    <link rel="apple-touch-icon" href="assets/spotter-brand-kit/favicon/v3/icon-180.png">
+    <link rel="preload" as="font" href="assets/fonts/newsreader-normal.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="assets/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/site.css">
+    <script src="assets/site.js" defer></script>
+    <script src="assets/calculator.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3.5 12h17m-7.5-7.5 7.5 7.5-7.5 7.5"/></symbol>
+    </svg>
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <a class="brand" href="100-calls.html" aria-label="Spotter Digital home">
+          <img src="assets/spotter-brand-kit/logo/v3/spotter-lockup.svg" width="176" height="48" alt="Spotter">
         </a>
+        <nav id="menu" aria-label="Main">
+          <a href="100-calls.html#how">How it works</a>
+          <a href="results.html">Results</a>
+          <a href="100-calls.html#founder">About us</a>
+          <a href="roi-calculator.html" aria-current="page">ROI calculator</a>
+          <a href="100-calls.html#faq">FAQ</a>
+        </nav>
+        <a href="100-calls.html#book" class="button ink">Book a call <svg class="arrow ne" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <button class="menu-toggle" type="button" aria-controls="menu" aria-label="Menu" aria-expanded="false" hidden>
+          <span></span><span></span>
+        </button>
       </div>
     </header>
 
-    <!-- intro -->
-    <section class="intro anim d1">
-      <span class="vk-pill live"><span class="dot"></span>Cold email engine · Live</span>
-      <h1>Cold email ROI, <em>dollarized.</em></h1>
-      <p>Set your campaign inputs and watch the qualified calls your system books each quarter, and the new revenue that follows.</p>
-    </section>
-
-    <!-- main -->
-    <div class="grid">
-      <!-- inputs -->
-      <section class="panel inputs anim d2">
-        <span class="vk-pill"><span class="dot"></span>Campaign inputs</span>
-        <div class="field-list">
-          <div class="field">
-            <label for="vol">Monthly email volume</label>
-            <div class="control"><input id="vol" inputmode="numeric" value="10000"></div>
-            <span class="hint">Total emails sent across all inboxes each month.</span>
-          </div>
-          <div class="field">
-            <label for="reply">Reply rate</label>
-            <div class="control suf"><input id="reply" inputmode="decimal" value="1.5"><span class="affix suf">%</span></div>
-            <span class="hint">The % of emails that earn a positive reply. Driven by offer strength, targeting, and copy.</span>
-          </div>
-          <div class="field">
-            <label for="cb">Call Booking %</label>
-            <div class="control suf"><input id="cb" inputmode="decimal" value="50"><span class="affix suf">%</span></div>
-            <span class="hint">The % of positive replies you convert into booked calls. 1 call from 5 replies is a 20% CB%.</span>
-          </div>
-          <div class="field">
-            <label for="close">Close rate</label>
-            <div class="control suf"><input id="close" inputmode="decimal" value="20"><span class="affix suf">%</span></div>
-            <span class="hint">Booked calls that turn into paying clients.</span>
-          </div>
-          <div class="field">
-            <label for="ltv">Average client LTV</label>
-            <div class="control pre"><span class="affix pre">$</span><input id="ltv" inputmode="numeric" value="5000"></div>
-            <span class="hint">Lifetime value of one closed client.</span>
-          </div>
-          <div class="field">
-            <label for="cost">Cost per booked call</label>
-            <div class="control pre"><span class="affix pre">$</span><input id="cost" inputmode="numeric" value="0"></div>
-            <span class="hint">You only pay for booked calls — pure performance.</span>
-          </div>
+    <main id="main">
+      <section class="page-lead calculator-heading">
+        <div class="wrap">
+          <p class="eyebrow compass">Cold email ROI calculator</p>
+          <h1>What could outreach <em>earn you?</em></h1>
         </div>
       </section>
 
-      <!-- results -->
-      <section class="panel results anim d3">
-        <span class="vk-pill vk-pill-light"><span class="dot"></span>Payoff · per quarter</span>
-
-        <div class="hero">
-          <div class="cap">Net revenue added · per quarter</div>
-          <div class="num" id="revenue">$225,000</div>
-          <div class="sub" id="revenue-sub">45 deals × $5,000 LTV</div>
-        </div>
-
-        <hr class="rule">
-
-        <div class="pipe">
-          <div class="node"><span class="v" id="p-emails">30,000</span><span class="k">Emails / qtr</span></div>
-          <div class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <div class="node"><span class="v" id="p-replies">450</span><span class="k">Replies</span></div>
-          <div class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <div class="node"><span class="v" id="p-booked">225</span><span class="k">Calls booked</span></div>
-          <div class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <div class="node"><span class="v" id="p-deals">45</span><span class="k">Deals won</span></div>
-        </div>
-
-        <hr class="rule">
-
-        <div class="over">
-          <div class="cap">Net revenue over time</div>
-          <div class="chips">
-            <div class="chip"><div class="t">6 months</div><div class="a" id="rev6">$450K</div></div>
-            <div class="chip"><div class="t">12 months</div><div class="a" id="rev12">$900K</div></div>
-            <div class="chip"><div class="t">24 months</div><div class="a" id="rev24">$1.8M</div></div>
+      <div class="wrap calculator">
+        <form class="assumptions" autocomplete="off" aria-label="Campaign inputs">
+          <div class="input-title">
+            <h2>Your campaign</h2>
+            <button type="reset">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4v6h6M4.4 9.4A8.4 8.4 0 1 1 4 15"/>
+              </svg>Reset
+            </button>
           </div>
-        </div>
+          <fieldset>
+            <legend class="visually-hidden">Campaign assumptions</legend>
+            <div class="field">
+              <div>
+                <label for="vol">Emails per month</label>
+                <p id="vol-hint">Total sends across all inboxes.</p>
+              </div>
+              <div class="quantity">
+                <input id="vol" inputmode="numeric" value="10000" aria-describedby="vol-hint">
+              </div>
+            </div>
+            <div class="field">
+              <div>
+                <label for="reply">Positive reply rate<span class="visually-hidden"> as a percentage</span></label>
+                <p id="reply-hint">Share of emails that earn an interested reply.</p>
+              </div>
+              <div class="quantity">
+                <input id="reply" inputmode="decimal" value="1.5" aria-describedby="reply-hint"><span>%</span>
+              </div>
+            </div>
+            <div class="field">
+              <div>
+                <label for="cb">Booking rate<span class="visually-hidden"> as a percentage</span></label>
+                <p id="cb-hint">Share of positive replies that lead to a call.</p>
+              </div>
+              <div class="quantity">
+                <input id="cb" inputmode="decimal" value="50" aria-describedby="cb-hint"><span>%</span>
+              </div>
+            </div>
+            <div class="field">
+              <div>
+                <label for="close">Close rate<span class="visually-hidden"> as a percentage</span></label>
+                <p id="close-hint">Share of booked calls that become clients.</p>
+              </div>
+              <div class="quantity">
+                <input id="close" inputmode="decimal" value="20" aria-describedby="close-hint"><span>%</span>
+              </div>
+            </div>
+            <div class="field">
+              <div>
+                <label for="ltv">Client lifetime value<span class="visually-hidden"> in dollars</span></label>
+                <p id="ltv-hint">Total expected revenue from one new client.</p>
+              </div>
+              <div class="quantity">
+                <span>$</span><input id="ltv" inputmode="decimal" value="5000" aria-describedby="ltv-hint">
+              </div>
+            </div>
+            <div class="field">
+              <div>
+                <label for="cost">Cost per booked call<span class="visually-hidden"> in dollars</span></label>
+                <p id="cost-hint">Your outreach spend divided by booked calls.</p>
+              </div>
+              <div class="quantity">
+                <span>$</span><input id="cost" inputmode="decimal" value="0" aria-describedby="cost-hint">
+              </div>
+            </div>
+          </fieldset>
+          <a href="#projection" class="text-link jump-results">See projection <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </form>
+        <section class="projection night" id="projection" aria-labelledby="estimate-label">
+          <h2 class="eyebrow" id="estimate-label">Net value per quarter</h2>
+          <output id="revenue" aria-labelledby="estimate-label">$225,000</output>
+          <p id="revenue-sub">45 deals × $5,000 lifetime value</p>
+          <dl class="funnel">
+            <div><dt>Emails sent</dt><dd id="p-emails">30,000</dd></div>
+            <div><dt>Replies</dt><dd id="p-replies">450</dd></div>
+            <div><dt>Calls booked</dt><dd id="p-booked">225</dd></div>
+            <div><dt>Deals won</dt><dd id="p-deals">45</dd></div>
+          </dl>
+          <h3>Net value over time</h3>
+          <dl class="timeline">
+            <div><dt>6 months</dt><dd id="rev6">$450K</dd></div>
+            <div><dt>12 months</dt><dd id="rev12">$900K</dd></div>
+            <div><dt>24 months</dt><dd id="rev24">$1.8M</dd></div>
+          </dl>
+          <dl class="costs">
+            <div><dt>Revenue per dollar spent</dt><dd id="roi">N/A</dd></div>
+            <div><dt>Cost to acquire a client</dt><dd id="cac">N/A</dd></div>
+            <div hidden><dt>Net return on investment</dt><dd id="net-roi"></dd></div>
+          </dl>
+          <p id="expense-note">Enter a cost per call to calculate your return.</p>
+        </section>
+      </div>
+      <noscript><p class="wrap">The default example is shown. Enable JavaScript for live calculations.</p></noscript>
+      <div class="wrap math-note">
+        <details>
+          <summary>How we calculate your projection</summary>
+          <p>These numbers are estimates based on your inputs. The starting values are examples. We multiply monthly sends by three, then apply your reply, booking and close rates. We round to the nearest whole person at each step.</p>
+          <p>Net value is the expected lifetime revenue from the new clients won that quarter, minus your cost for all booked calls. Actual payments may arrive later. Longer projections assume the same results each quarter.</p>
+          <p>Revenue per dollar spent divides lifetime revenue by outreach cost. Acquisition cost divides that cost by new clients. Net return on investment divides net value by outreach cost and shows it as a percentage.</p>
+        </details>
+      </div>
 
-        <hr class="rule">
-
-        <div class="metrics">
-          <div class="row">
-            <div class="metric"><span class="k">Return on investment</span><span class="v muted" id="roi">–</span></div>
-            <div class="metric"><span class="k">Cost to acquire a client</span><span class="v muted" id="cac">–</span></div>
-          </div>
+      <section class="seascape calc-cta">
+        <div class="wrap">
+          <h2>How many buyers<br> <em>can you reach?</em></h2>
+          <a href="100-calls.html#book" class="button">Book a free call <svg class="arrow ne" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </section>
-    </div>
-  </div>
+    </main>
 
-<script>
-(function(){
-  var $ = function(id){ return document.getElementById(id); };
-  var els = {
-    vol:$('vol'), reply:$('reply'), cb:$('cb'), close:$('close'), ltv:$('ltv'), cost:$('cost'),
-    revenue:$('revenue'), revenueSub:$('revenue-sub'),
-    pEmails:$('p-emails'), pReplies:$('p-replies'), pBooked:$('p-booked'), pDeals:$('p-deals'),
-    rev6:$('rev6'), rev12:$('rev12'), rev24:$('rev24'),
-    roi:$('roi'), cac:$('cac')
-  };
-
-  function n(v){ var x = parseFloat(String(v).replace(/,/g,'')); return isNaN(x) ? 0 : x; }
-  var fmt = function(x){ return Math.round(x).toLocaleString('en-US'); };
-  var money = function(x){ return '$' + fmt(x); };
-  function moneyCompact(x){
-    x = Math.round(x);
-    if (Math.abs(x) >= 1e9) return '$' + (x/1e9).toFixed(x % 1e9 === 0 ? 0 : 1) + 'B';
-    if (Math.abs(x) >= 1e6) return '$' + (x/1e6).toFixed(x % 1e6 === 0 ? 0 : 1) + 'M';
-    if (Math.abs(x) >= 1e3) return '$' + (x/1e3).toFixed(x % 1e3 === 0 ? 0 : 1) + 'K';
-    return money(x);
-  }
-  function moneySigned(x){ x = Math.round(x); return (x<0?'-$':'$') + Math.abs(x).toLocaleString('en-US'); }
-
-  function multiple(x){ return x >= 10 ? Math.round(x) + 'x' : x.toFixed(1) + 'x'; }
-
-  function calc(){
-    var vol = n(els.vol.value);
-    var replyP = Math.min(n(els.reply.value), 100) / 100;
-    var cbP    = Math.min(n(els.cb.value), 100) / 100;
-    var closeP = Math.min(n(els.close.value), 100) / 100;
-    var ltv = n(els.ltv.value);
-    var cost = n(els.cost.value);
-
-    var emails  = Math.round(vol * 3);
-    var replies = Math.round(emails * replyP);
-    var booked  = Math.round(replies * cbP);
-    var deals   = Math.round(booked * closeP);
-    var revenue = deals * ltv;
-    var investment = booked * cost;
-    var netRevenue = revenue - investment;
-    var roi = (investment > 0) ? revenue / investment : null;
-    var cac = (investment > 0 && deals > 0) ? investment / deals : null;
-
-    // hero = net revenue added (revenue minus cost per booked call)
-    if (els.revenue.textContent !== moneySigned(netRevenue)){
-      els.revenue.classList.add('flash');
-      setTimeout(function(){ els.revenue.classList.remove('flash'); }, 120);
-    }
-    els.revenue.textContent = moneySigned(netRevenue);
-    els.revenueSub.textContent = investment > 0
-      ? fmt(deals) + ' deals × ' + money(ltv) + ' LTV − ' + money(investment) + ' cost'
-      : fmt(deals) + ' deals × ' + money(ltv) + ' LTV';
-
-    els.pEmails.textContent  = fmt(emails);
-    els.pReplies.textContent = fmt(replies);
-    els.pBooked.textContent  = fmt(booked);
-    els.pDeals.textContent   = fmt(deals);
-
-    els.rev6.textContent  = moneyCompact(netRevenue * 2);
-    els.rev12.textContent = moneyCompact(netRevenue * 4);
-    els.rev24.textContent = moneyCompact(netRevenue * 8);
-
-    if (roi === null){
-      els.roi.textContent = '–';
-      els.roi.className = 'v muted';
-    } else {
-      els.roi.textContent = multiple(roi);
-      els.roi.className = 'v pos';
-    }
-    if (cac === null){
-      els.cac.textContent = '–';
-      els.cac.className = 'v muted';
-    } else {
-      els.cac.textContent = money(cac);
-      els.cac.className = 'v';
-    }
-  }
-
-  // sanitize numeric inputs
-  ['vol','ltv','cost'].forEach(function(k){
-    els[k].addEventListener('input', function(e){
-      var v = e.target.value.replace(/[^\d]/g,'');
-      if (e.target.value !== v) e.target.value = v;
-      calc();
-    });
-  });
-  ['reply','cb','close'].forEach(function(k){
-    els[k].addEventListener('input', function(e){
-      var v = e.target.value.replace(/[^\d.]/g,'');
-      if (parseFloat(v) > 100) v = '100';
-      if (e.target.value !== v) e.target.value = v;
-      calc();
-    });
-  });
-
-  calc();
-})();
-</script>
-</body>
+    <footer>
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="brand" href="100-calls.html" aria-label="Spotter Digital home">
+            <img src="assets/spotter-brand-kit/logo/v3/spotter-lockup-white.svg" width="176" height="48" alt="Spotter">
+          </a>
+          <nav aria-label="Footer">
+            <a href="100-calls.html#how">How it works</a>
+            <a href="results.html">Results</a>
+            <a href="100-calls.html#fit">Who we help</a>
+            <a href="100-calls.html#founder">About us</a>
+            <a href="roi-calculator.html">ROI calculator</a>
+            <a href="100-calls.html#faq">FAQ</a>
+          </nav>
+          <a href="100-calls.html#book" class="text-link">Book a call <svg class="arrow ne" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Spotter Digital. All rights reserved.</p>
+          <a href="#top" class="plain-link">Back to top <svg class="arrow up" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

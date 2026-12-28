@@ -1,28 +1,28 @@
-# Spotter Digital landing site
+# Spotter Digital
 
-Static site, no build step. Deployed by Vercel from GitHub: `main` is production, other branches get preview deployments unless switched off in `vercel.json`.
-
-## Pages
-- `old.html` (served at `/old`, noindex): the previous root page, v1 design and the performance-basis offer. Moved from `index.html` on 2026-11-17.
-- `100-calls.html` (served at `/` and at `/100-calls`; there is no `index.html`, so `vercel.json` rewrites `/` to it): the new landing page, built on brand kit v3. Headline: We'll book you 100 sales calls with decision makers in your market. In 90 days, or you don't pay. It states the promise only; how that is settled, the price and payment are explained on the call, not on the page. The path still carries the old number. Right under the hero is the proof section (`#proof`, added 2026-11-19): real screenshots from client chats with names hidden. Its pictures and rules are in `assets/proof/README.md`.
-- `results.html` (served at `/results`) and `roi-calculator.html`: older pages on the v1 inline styles.
-
-## Brand kit
-- `assets/spotter-brand-kit/spotter.css`: the one stylesheet for new pages. Tokens, components and section patterns.
-- `assets/spotter-brand-kit/README.md`: the written rules.
-- `assets/spotter-brand-kit/index.html`: every token and component rendered.
-- `assets/spotter-brand-kit/logo`, `social`, `favicon`: logo files.
-
-## `/100-calls` launch state (2026-11-17)
-Launched without the two videos: the VSL slot, the "Watch the video" button and the walkthrough video were removed because neither video exists yet. The founder section names both co-founders, Yuri and Tristan, using Yuri's published facts only. When the VSL is ready, add it back in the hero as a Wistia embed. The page embeds the Calendly inline widget with the same link the root page uses, and every button scrolls to it.
+The site is static HTML, CSS and JavaScript. It has no build step. Vercel serves the site from GitHub, with production on `main`.
 
 ## Run locally
-```bash
+
+Open `100-calls.html` directly, or run the local server and visit `http://localhost:8801/`.
+
+```sh
 python3 -m http.server 8801
 ```
 
-Then open `http://localhost:8801/100-calls.html`.
+## Public pages
 
-## Old and reference only (not linked, not maintained)
-- `index-legacy.html`: the "editorial teal" design from before v1.
-- `process-option-3.html`, `process-option-4.html`: alternate "How it works" explorations for v1.
+- `100-calls.html` is the homepage. Vercel routes both `/` and `/100-calls` to it. `index.html` is a relative symlink for local static servers. Edit the homepage in one place.
+- `results.html` is available at `/results`. The gallery has six topics. Each has a shareable fragment and links to the original redacted images. Without JavaScript, all topics remain visible.
+- `roi-calculator.html` estimates quarterly calls, revenue and cost using the visitor’s assumptions. `assets/calculator.js` updates the projections in the browser. The starting values are examples.
+
+## Design and content
+
+- `assets/site.css` contains the shared palette, typography and responsive layouts. The site uses the v3 Spotter logo and icon, original coastal illustrations, and local copies of Newsreader and DM Sans. Font licenses are in `assets/fonts/`. Link previews use `assets/spotter-social.jpg`.
+- `assets/site.js` handles navigation, the screenshot viewer, gallery topics and the embedded Calendly scheduler. The direct calendar link remains available if the embed is blocked. Keep both booking URLs in the homepage’s `#book` section in sync.
+- Keep the qualified sales call promise consistent in the homepage headline and metadata. Confirm any changes to the guarantee, pricing language and qualification criteria with the founders. No sales video is available yet.
+- The homepage features four client messages. The results gallery also includes the booked calls and weekly reports. Follow `assets/proof/README.md` before adding anything from a client chat.
+
+## Earlier designs
+
+`old.html` remains available at `/old` as the noindex version of the earlier offer. `index-legacy.html`, `process-option-3.html`, `process-option-4.html` and the v3 component examples under `assets/spotter-brand-kit/` are historical references.

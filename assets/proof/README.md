@@ -1,6 +1,6 @@
 # Proof screenshots
 
-The pictures in the proof section of `100-calls.html` (`#proof`). They are screenshots from the chats we share with clients: booked calls, weekly numbers and client replies.
+These screenshots are from the chats we share with clients. The results gallery groups them by topic, and the homepage links directly to four client messages.
 
 ## Rules
 
@@ -11,10 +11,10 @@ The pictures in the proof section of `100-calls.html` (`#proof`). They are scree
 
 ## Files
 
-- `<name>.webp`: the screenshot at full size, with stray edges cropped. Used in the four tiles and in the lightbox.
-- `<name>-card.webp`: the same picture centered on a canvas of one fixed height, filled with the screenshot's own background. Used in the two moving rows, so every card in a row is the same height and the chat text is the same size.
+- `<name>.webp` is the full screenshot with stray edges cropped. The gallery and image viewer use this version.
+- `<name>-card.webp` is a fixed-height version made for the previous scrolling layout.
 
-There are 26 screenshots displayed on `100-calls.html`: 4 in the featured tiles (including `client-verbal-close`, a phone chat app screenshot blurred with its own boxes, 2026-11-20), 12 in the first row, and 10 in the second (`weekly-9520.webp` remains in the folder but is not shown in the featured tiles).
+The gallery in `results.html` includes 26 images from this folder. Four client messages also appear in `100-calls.html#proof`. The other images show 17 bookings and five weekly reports. Keep `weekly-9520.webp` unpublished. Additional quote cards and feedback come from `assets/results/`.
 
 ## Rebuild
 
@@ -24,4 +24,4 @@ There are 26 screenshots displayed on `100-calls.html`: 4 in the featured tiles 
 python3 tools/build_proof_assets.py /path/to/meeting-screenshots/blurred assets/proof
 ```
 
-It prints the width and height of each file. Copy them into the `width` and `height` of the matching `img` tag if a picture changes size. To add a screenshot, blur it first, add a line to `SHOTS` in the script, run it, then add the `li` to the row in `100-calls.html` with alt text that names no one.
+The script prints each image’s width and height. To add an approved screenshot, blur it first, add an entry to `SHOTS` and rebuild. Add a link with `data-message` in the appropriate section of `results.html`. Include the image dimensions and alt text that names no one. If a featured message changes, update the matching quote and description on the homepage too.

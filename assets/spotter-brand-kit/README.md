@@ -1,5 +1,7 @@
 # Spotter Digital brand kit (v3, 2026-11-12)
 
+> This is the historical v3 guide. The current site keeps the v3 logo and icons. The three active pages now share `../site.css` and `../site.js`. See the [site guide](../../README.md) for current instructions.
+
 One stylesheet, `spotter.css`, is the source of truth for new pages on the marketing site. `index.html` in this folder renders every token and component from it. The guaranteed calls landing page (`/100-calls.html`, served at `/100-calls`; the path still carries the old number) has no styles of its own: it composes the classes documented here.
 
 Change a color, size or spacing value in `spotter.css` and nowhere else.
