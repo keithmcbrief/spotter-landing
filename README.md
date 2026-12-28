@@ -1,28 +1,31 @@
-# Spotter Digital landing site
+# Spotter Digital
 
-Static site, no build step. Deployed by Vercel from GitHub: `main` is production, other branches get preview deployments unless switched off in `vercel.json`.
+These are static pages. Open either homepage directly in a browser. There is no build step.
 
-## Pages
-- `old.html` (served at `/old`, noindex): the previous root page, v1 design and the performance-basis offer. Moved from `index.html` on 2026-11-17.
-- `100-calls.html` (served at `/` and at `/100-calls`; there is no `index.html`, so `vercel.json` rewrites `/` to it): the new landing page, built on brand kit v3. Headline: We'll book you 100 sales calls with decision makers in your market. In 90 days, or you don't pay. It states the promise only; how that is settled, the price and payment are explained on the call, not on the page. The path still carries the old number. Right under the hero is the proof section (`#proof`, added 2026-11-19): real screenshots from client chats with names hidden. Its pictures and rules are in `assets/proof/README.md`.
-- `results.html` (served at `/results`) and `roi-calculator.html`: older pages on the v1 inline styles.
+## Homepage versions
 
-## Brand kit
-- `assets/spotter-brand-kit/spotter.css`: the one stylesheet for new pages. Tokens, components and section patterns.
-- `assets/spotter-brand-kit/README.md`: the written rules.
-- `assets/spotter-brand-kit/index.html`: every token and component rendered.
-- `assets/spotter-brand-kit/logo`, `social`, `favicon`: logo files.
+- `100-calls.html` is the default, without video. The two meeting notifications open the original redacted booking messages. The narrowest layout shows one.
+- `100-calls-vsl.html` uses a placeholder made from the co-founders’ portraits. The poster is intentionally inactive. When the film is ready, replace the contents of `figure.film` with the video embed. The alternate page is marked noindex and uses the main page as its canonical URL.
+- `index.html` links to the default homepage for local static servers. The existing Vercel routes for `/` and `/100-calls` still point to `100-calls.html`.
 
-## `/100-calls` launch state (2026-11-17)
-Launched without the two videos: the VSL slot, the "Watch the video" button and the walkthrough video were removed because neither video exists yet. The founder section names both co-founders, Yuri and Tristan, using Yuri's published facts only. When the VSL is ready, add it back in the hero as a Wistia embed. The page embeds the Calendly inline widget with the same link the root page uses, and every button scrolls to it.
+Both pages use the same offer and sections after the hero. Keep edits to those sections in sync. Links from the video version add `?vsl` to the results and calculator URLs so the navigation returns to the correct page.
 
-## Run locally
-```bash
-python3 -m http.server 8801
-```
+## Shared pages
 
-Then open `http://localhost:8801/100-calls.html`.
+- `results.html` includes six groups of existing images, each with a shareable link. All groups remain visible without JavaScript. The viewer opens original redacted images, with zoom, next and previous controls, and keyboard navigation.
+- `roi-calculator.html` projects the lifetime value of clients won in one quarter. Its starting inputs are illustrative. Excluded meetings are subtracted before calculating sales and costs. Enter a cost per qualified call to see net ROI.
+- `assets/spotter/site.css` and `assets/spotter/site.js` supply the shared styles and behavior. The calculator logic is in `assets/spotter/calculator.js`.
+- Both homepages use the existing Spotter strategy calendar. The link in `#book` supplies the embed URL and remains available if Calendly fails to load.
 
-## Old and reference only (not linked, not maintained)
-- `index-legacy.html`: the "editorial teal" design from before v1.
-- `process-option-3.html`, `process-option-4.html`: alternate "How it works" explorations for v1.
+## Content and assets
+
+Use only redacted images in `assets/proof/` and `assets/results/`. Follow the privacy and quotation rules in `assets/proof/README.md`. Preserve the original wording and figures, including the distinction between booked meetings and qualified meetings held.
+
+The active design uses Spotter’s existing mark and founder photos. The locally hosted Inter font has its license in `assets/spotter/fonts/`. The skyline and the still behind the video poster use photographs from [Pexels](https://www.pexels.com/license/) and [Unsplash](https://unsplash.com/license).
+
+- [City in fog](https://images.pexels.com/photos/325185/pexels-photo-325185.jpeg), [sky](https://images.pexels.com/photos/912110/pexels-photo-912110.jpeg), and [Chicago skyline](https://images.unsplash.com/photo-1477959858617-67f85cf4f1df)
+- [Office background](https://images.unsplash.com/photo-1497366754035-f200968a6e72)
+
+## Historical material
+
+`old.html` remains at `/old`. The legacy homepage, process explorations, and older brand kit are reference material.
