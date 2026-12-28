@@ -1,166 +1,83 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spotter Digital brand kit v3</title>
-    <meta name="robots" content="noindex, nofollow">
-    <link rel="icon" type="image/svg+xml" href="logo/v3/spotter-icon.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="spotter.css">
-    <!-- Styles for this reference page only (kit-*). Pages never use these. -->
-    <style>
-      .kit-top { padding-block: var(--s-7) var(--s-6); background: var(--white); border-bottom: 1px solid var(--line); }
-      .kit-top img { height: 40px; width: auto; }
-      .kit-block { display: grid; gap: var(--s-5); padding-block: var(--s-7); border-bottom: 1px solid var(--line); }
-      .kit-block > .sd-eyebrow { justify-self: start; }
-      .kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
-      .kit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s-4); }
-      .kit-logo { display: grid; gap: var(--s-4); align-content: space-between; min-height: 190px; padding: var(--s-5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--white); }
-      .kit-logo--dark { background: linear-gradient(180deg, var(--ink), var(--night)); border-color: transparent; }
-      .kit-logo--dark .sd-label { color: var(--on-dark-muted); }
-      .kit-logo img { height: 44px; width: auto; max-width: 100%; }
-      .kit-logo__marks { display: flex; align-items: center; gap: var(--s-4); }
-      .kit-logo__marks img:nth-child(2) { height: 28px; }
-      .kit-logo__marks img:nth-child(3) { height: 16px; }
-      .kit-swatch { display: grid; gap: var(--s-2); }
-      .kit-swatch i { display: block; height: 72px; border: 1px solid var(--line); border-radius: var(--r-md); }
-      .kit-swatch code { font-family: var(--font-mono); font-size: var(--text-label); color: var(--muted); }
-      .kit-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: var(--s-4); }
-      .kit-demo-dark { padding: var(--s-6); border-radius: var(--r-lg); }
-    </style>
-  </head>
-  <body>
-    <header class="kit-top">
-      <div class="sd-container sd-stack">
-        <img src="logo/v3/spotter-lockup.svg" alt="Spotter Digital">
-        <h1 class="sd-h2">Brand kit v3</h1>
-        <p class="sd-lead">Every token and component in <code>spotter.css</code>, rendered. The rules are in <code>README.md</code> in this folder.</p>
-      </div>
-    </header>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotter Digital brand kit v4</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="logo/v3/spotter-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&display=swap">
+<link rel="stylesheet" href="spotter.css">
+<style>/* For this page only */
+.kit { padding-block: 3rem; border-top: 1px solid var(--line); display: grid; gap: 1.5rem; }
+.kit > h2 { font-size: 1.5rem; }
+.kit-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.kit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1rem; font-size: .875rem; }
+.kit-grid i { display: block; height: 5rem; border-radius: var(--r-s); box-shadow: inset 0 0 0 1px rgba(10, 20, 51, .1); margin-bottom: .5rem; }
+.kit-box { padding: 2rem; border-radius: var(--r); border: 1px solid var(--line); }
+.kit-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1.5rem; align-items: start; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4ZM22 2 11 13"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 10h18M9 16l2 2 4-4"/><rect width="18" height="18" x="3" y="4" rx="2"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.5v17L20.5 12Z"/></symbol>
+</svg>
+<main class="wrap">
+<header style="padding: 3.5rem 0"><img src="logo/v3/spotter-lockup.svg" alt="Spotter Digital" style="height: 2.5rem; width: auto; margin-bottom: 1.5rem"><h1>Brand kit v4</h1><p class="lead">The colors, type and parts in <code>spotter.css</code>. The rules are in <code>README.md</code> in this folder.</p></header>
 
-    <main class="sd-container">
-      <section class="kit-block" id="logo">
-        <p class="sd-eyebrow">Logo</p>
-        <h2 class="sd-h3">The logo: a disc cut by one slash, so the two halves read as an S.</h2>
-        <div class="kit-grid">
-          <div class="kit-logo"><img src="logo/v3/spotter-lockup.svg" alt="Spotter Digital logo"><p class="sd-label">Logo on white</p></div>
-          <div class="kit-logo kit-logo--dark"><img src="logo/v3/spotter-lockup-white.svg" alt="Spotter Digital logo, white"><p class="sd-label">Logo on navy</p></div>
-          <div class="kit-logo"><div class="kit-logo__marks"><img src="logo/v3/spotter-icon.svg" alt="App icon"><img src="logo/v3/spotter-icon.svg" alt=""><img src="logo/v3/spotter-icon.svg" alt=""><img src="logo/v3/spotter-mark.svg" alt="Mark"></div><p class="sd-label">Icon at 44, 28 and 16px, and the mark alone</p></div>
-        </div>
-      </section>
+<section class="kit"><h2>Logo</h2><div class="kit-two"><div class="kit-box"><img src="logo/v3/spotter-lockup.svg" alt="Logo on white" style="height: 2.75rem; width: auto"></div><div class="kit-box on-navy"><img src="logo/v3/spotter-lockup-white.svg" alt="White logo on navy" style="height: 2.75rem; width: auto"></div><div class="kit-box plane"><img src="logo/v3/spotter-lockup-white.svg" alt="White logo on cobalt" style="height: 2.75rem; width: auto"></div></div></section>
 
-      <section class="kit-block" id="color">
-        <p class="sd-eyebrow">Color</p>
-        <div class="kit-swatches">
-          <div class="kit-swatch"><i style="background:var(--ink)"></i><code>--ink #0A1430</code></div>
-          <div class="kit-swatch"><i style="background:var(--night)"></i><code>--night #050A1C</code></div>
-          <div class="kit-swatch"><i style="background:var(--muted)"></i><code>--muted #56607A</code></div>
-          <div class="kit-swatch"><i style="background:var(--line-strong)"></i><code>--line-strong #CBD3E2</code></div>
-          <div class="kit-swatch"><i style="background:var(--line)"></i><code>--line #E3E8F1</code></div>
-          <div class="kit-swatch"><i style="background:var(--mist)"></i><code>--mist #F5F7FB</code></div>
-          <div class="kit-swatch"><i style="background:var(--white)"></i><code>--white #FFFFFF</code></div>
-          <div class="kit-swatch"><i style="background:var(--accent)"></i><code>--accent #2447F9</code></div>
-          <div class="kit-swatch"><i style="background:var(--accent-strong)"></i><code>--accent-strong #1634D1</code></div>
-          <div class="kit-swatch"><i style="background:var(--accent-300)"></i><code>--accent-300 #A9BBFF</code></div>
-          <div class="kit-swatch"><i style="background:var(--accent-100)"></i><code>--accent-100 #E7EDFF</code></div>
-          <div class="kit-swatch"><i style="background:var(--accent-on-dark)"></i><code>--accent-on-dark #8EA6FF</code></div>
-        </div>
-      </section>
+<section class="kit"><h2>Color</h2><div class="kit-grid" id="colors"></div></section>
 
-      <section class="kit-block" id="type">
-        <p class="sd-eyebrow">Type</p>
-        <p class="sd-display">Display, Geist 600</p>
-        <p class="sd-h2">Heading 2. One phrase can take <span class="sd-hl">the accent.</span></p>
-        <p class="sd-h3">Heading 3, for cards and list items.</p>
-        <p class="sd-lead">Lead text sits under a heading and says the next most useful thing in one or two sentences.</p>
-        <p class="sd-body">Body text. Short sentences, common words, one idea per sentence. <strong>Bold marks the line that matters.</strong></p>
-        <p class="sd-small">Small text, for notes under a button.</p>
-        <p class="sd-label">Label, Geist Mono, uppercase</p>
-      </section>
+<section class="kit"><h2>Type, Libre Franklin</h2>
+<p style="font-size: clamp(2.375rem, 3.75vw, 3.5rem); font-weight: 700; line-height: 1.06; letter-spacing: -.036em">Page heading. <span class="tone">The rest in grey.</span></p>
+<p style="font-size: clamp(1.9375rem, 3.3vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -.033em">Section heading. <span class="tone">The rest in grey.</span></p>
+<h3>Small heading, for cards and steps</h3>
+<p class="lead">Lead text sits under a heading and says the next most useful thing in one or two sentences.</p>
+<p>Body text. Short sentences, common words, one idea per sentence.</p>
+<p class="small">Small text, for notes.</p></section>
 
-      <section class="kit-block" id="buttons">
-        <p class="sd-eyebrow">Buttons, pills, chips</p>
-        <div class="kit-row">
-          <a class="sd-btn sd-btn--primary" href="#buttons">Primary button <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="sd-btn sd-btn--ghost" href="#buttons"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Quiet button</a>
-          <a class="sd-btn sd-btn--primary sd-btn--sm" href="#buttons">Small</a>
-          <a class="sd-btn sd-btn--primary sd-btn--lg" href="#buttons">Large</a>
-          <a class="sd-link" href="#buttons">Text link</a>
-        </div>
-        <div class="kit-row">
-          <span class="sd-eyebrow">Eyebrow pill</span>
-          <span class="sd-chip">Chip</span><span class="sd-chip">Lead lists</span>
-          <span class="sd-tag">Example</span>
-          <span class="sd-ph" data-ph="sample">PLACEHOLDER: copy that is not final</span>
-        </div>
-      </section>
+<section class="kit"><h2>Buttons and links</h2>
+<div class="kit-row"><a class="btn" href="#top">Book a call <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-line" href="#top">See client results</a><a class="btn btn-s" href="#top">Small</a><a class="link" href="#top">Text link <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+<div class="kit-two"><div class="kit-box on-navy"><a class="btn btn-white" href="#top">On navy</a></div><div class="kit-box plane"><a class="btn btn-white" href="#top">On cobalt</a></div></div></section>
 
-      <section class="kit-block" id="cards">
-        <p class="sd-eyebrow">Cards and lists</p>
-        <div class="sd-grid-2">
-          <div class="sd-card sd-pain"><p class="sd-label">Pain card</p><h3 class="sd-h3">You get reports, not calls.</h3><p class="sd-body">A label, a bold line, one or two sentences.</p></div>
-          <ol class="sd-points">
-            <li><span class="sd-points__num" aria-hidden="true">01</span><div class="sd-points__body"><h3 class="sd-h3">Points list.</h3><p class="sd-body">A number, a bold line and a sentence.</p></div></li>
-            <li><span class="sd-points__num" aria-hidden="true">02</span><div class="sd-points__body"><h3 class="sd-h3">One card per point.</h3><p class="sd-body">Numbers only where order is real.</p></div></li>
-          </ol>
-        </div>
-        <ul class="sd-included">
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span><strong>Included list</strong>One cell for each thing we do.</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span><strong>A list of buyers</strong>Owners and founders at the companies you sell to.</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span><strong>Booked calls</strong>We put each call on your calendar.</span></li>
-        </ul>
-        <div class="sd-grid-2">
-          <div class="sd-step__figure">
-            <p class="sd-label sd-figure-label">Formula</p>
-            <div class="sd-formula">
-              <div class="sd-formula__term"><span class="sd-formula__op" aria-hidden="true">#</span><span>Buyers we can reach</span></div>
-              <div class="sd-formula__term"><span class="sd-formula__op" aria-hidden="true">&divide;</span><span>Buyers we email to book one call</span></div>
-              <div class="sd-formula__term sd-formula__term--result"><span class="sd-formula__op" aria-hidden="true">=</span><span>Sales calls we can book for you</span></div>
-            </div>
-          </div>
-          <div class="sd-step__figure">
-            <p class="sd-label sd-figure-label">Mock panel <span class="sd-tag">Example</span></p>
-            <div class="sd-mock">
-              <div class="sd-mock__row"><span class="sd-label">The buyer's job and company</span>Owner of a freight company with 40 people</div>
-              <div class="sd-mock__row sd-mock__row--accent"><span class="sd-label">A set time on your calendar</span>Tuesday, 10:30 AM</div>
-            </div>
-          </div>
-        </div>
-        <div class="sd-faq">
-          <details class="sd-faq__item" open><summary>FAQ item, open<span class="sd-faq__icon" aria-hidden="true"></span></summary><div class="sd-faq__answer"><p>One card per question. The answer is one or two short sentences.</p></div></details>
-          <details class="sd-faq__item"><summary>FAQ item, closed<span class="sd-faq__icon" aria-hidden="true"></span></summary><div class="sd-faq__answer"><p>Answer.</p></div></details>
-        </div>
-        <table class="sd-compare">
-          <thead><tr><th scope="col"><span class="sd-visually-hidden">Question</span></th><th scope="col">Hiring someone</th><th scope="col">Paying an agency</th><th scope="col">Spotter Digital</th></tr></thead>
-          <tbody><tr><th scope="row">Comparison table</th><td data-label="Hiring someone">They will try.</td><td data-label="Paying an agency">A report each month.</td><td data-label="Spotter Digital">The last column is ours.</td></tr></tbody>
-        </table>
-      </section>
+<section class="kit"><h2>Icons</h2><div class="kit-row" id="icons"></div></section>
 
-      <section class="kit-block" id="dark">
-        <p class="sd-eyebrow">Dark surface</p>
-        <div class="sd-section sd-section--navy kit-demo-dark">
-          <div class="sd-container sd-stack">
-            <p class="sd-eyebrow">On navy</p>
-            <h2 class="sd-h2">Text flips to light. <span class="sd-hl">The accent turns pale.</span></h2>
-            <p class="sd-lead">The primary button turns white. Cards turn to glass.</p>
-            <div class="kit-row"><a class="sd-btn sd-btn--primary" href="#dark">Primary on dark</a><a class="sd-btn sd-btn--ghost" href="#dark">Quiet on dark</a></div>
-            <div class="sd-flow">
-              <div class="sd-flow__lane">
-                <p class="sd-flow__stage"><span class="sd-label">Part 01</span>Flowchart</p>
-                <ol class="sd-flow__nodes">
-                  <li class="sd-flow__node"><strong>Replies</strong>We answer them</li>
-                  <li class="sd-flow__node"><strong>Booking</strong>On your calendar</li>
-                  <li class="sd-flow__node"><strong>The call</strong>You talk to a real buyer</li>
-                  <li class="sd-flow__node sd-flow__node--result"><strong>It counts</strong>Toward your total</li>
-                </ol>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-  </body>
+<section class="kit"><h2>Client quotes, copied from a real message</h2>
+<ul class="says"><li><a href="../../results.html#all"><q>both calls were good thanks!</q><small><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>See the Slack message</small></a></li><li><a href="../../results.html#all"><q>just got the verbal closed</q><small><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>See the group chat</small></a></li></ul></section>
+
+<section class="kit"><h2>Mock panels, always tagged Example</h2>
+<div class="kit-two plane" style="padding: 2rem; border-radius: var(--r)"><div class="ui"><div class="ui-top"><b>Meeting booked for you</b><span class="tag">Example</span></div><div class="slot"><span class="day"><small>Tue</small>10:30</span><div><b>Sales call with a VP of Operations</b><small>45-person freight company</small></div></div></div>
+<div class="ui ui-navy"><div class="ui-top"><b>Call with the VP of Operations</b><span class="tag">Example</span></div><ul class="talk"><li class="us">Are you the one who would decide on this?</li><li>Yes, I run operations.</li></ul></div></div></section>
+
+<section class="kit"><h2>Slider and check list</h2>
+<div class="kit-two"><div><input type="range" min="0" max="10" value="7" style="--p: 70%" aria-label="Slider"></div><ul class="ticks"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Right company</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Right person</li></ul></div></section>
+
+<section class="kit" style="margin-bottom: 3rem"><h2>Share image</h2><img src="social/spotter-share-1200x630.png" width="1200" height="630" alt="Share image: We book qualified sales calls for B2B companies." style="max-width: 40rem; border-radius: var(--r)"></section>
+</main>
+<script>
+// Read the colors and icons from the files, so this page cannot go stale
+(async function () {
+  var css = await (await fetch('spotter.css')).text(), root = css.slice(css.indexOf(':root {'), css.indexOf('--font'));
+  document.getElementById('colors').innerHTML = (root.match(/--[\w-]+: #[0-9a-f]{6}/g) || []).map(function (l) { var p = l.split(': '); return '<div><i style="background:' + p[1] + '"></i><b>' + p[0] + '</b><br>' + p[1] + '</div>'; }).join('');
+  document.getElementById('icons').innerHTML = Array.prototype.map.call(document.querySelectorAll('symbol'), function (s) { return '<svg class="icon" role="img" aria-label="' + s.id + '"><use href="#' + s.id + '"/></svg>'; }).join('');
+})();
+</script>
+</body>
 </html>
