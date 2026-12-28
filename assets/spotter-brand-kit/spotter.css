@@ -844,10 +844,6 @@ a {
   border: 0;
 }
 
-.sd-vsl {
-  max-width: 640px;
-}
-
 .sd-vsl button {
   position: absolute;
   inset: 0;
@@ -1131,7 +1127,8 @@ a {
 /* Hero: warm alabaster paper with crisp architectural hairline grid */
 .sd-hero {
   position: relative;
-  padding-top: clamp(56px, 7vw, 96px);
+  --hero-gap: clamp(8px, 1vw, 12px);
+  padding-top: var(--hero-gap);
   padding-bottom: 0;
   background-color: var(--mist);
   background-image: var(--grid-light);
@@ -1181,7 +1178,7 @@ a {
 
 /* Hero, centered */
 .sd-hero--center .sd-hero__copy {
-  max-width: 960px;
+  gap: var(--hero-gap);
   margin-inline: auto;
   justify-items: center;
   text-align: center;
@@ -1189,12 +1186,11 @@ a {
 
 .sd-hero--center .sd-hero__actions {
   flex-direction: column;
-  gap: var(--s-4);
-  margin-top: var(--s-2);
+  gap: var(--hero-gap);
 }
 
 .sd-hero--center .sd-lead {
-  max-width: 56ch;
+  max-width: 88ch;
   margin-inline: auto;
   text-wrap: balance;
 }
@@ -1207,7 +1203,6 @@ a {
 
 /* Headline: tight architectural display, highlighted key phrase with crisp green underline */
 .sd-hero__headline {
-  max-width: 960px;
   margin-inline: auto;
   font-size: clamp(2.125rem, 1.35rem + 3.1vw, 3.625rem);
   font-weight: 600;
@@ -1227,6 +1222,22 @@ a {
 }
 
 @media (min-width: 1080px) {
+  .sd-hero__headline {
+    font-size: min(4.1vw, 54px);
+  }
+
+  .sd-hero--center .sd-hero__promise {
+    font-size: 25px;
+  }
+
+  .sd-hero--center .sd-lead {
+    font-size: min(var(--text-lead), 20px);
+  }
+
+  .sd-vsl .sd-video__play {
+    bottom: 24%;
+  }
+
   .sd-hero__line:last-child {
     display: block;
   }
@@ -1248,6 +1259,22 @@ a {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .sd-hero__headline {
+    line-height: 1.02;
+  }
+
+  .sd-hero--center .sd-lead {
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+
+  .sd-hero__note {
+    line-height: 1.3;
+    text-wrap: balance;
+  }
 }
 
 /* Architectural 4-column proof strip anchoring the bottom of the hero */
