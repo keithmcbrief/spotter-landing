@@ -54,7 +54,7 @@
     </header>
 
     <main id="main">
-      <!-- 1. Hero: the promise and one call to action. The VSL goes back in when it is recorded.
+      <!-- 1. Hero: the promise and one call to action.
            PROMISE NUMBER: the number and the 90 days appear only in this h1, the promise line under it and the head tags marked above. -->
       <section class="sd-hero sd-hero--center" id="top">
         <div class="sd-container">
@@ -62,6 +62,29 @@
             <h1 class="sd-display sd-hero__headline"><span class="sd-hero__line">We'll book you</span> <span class="sd-hero__big"><span class="sd-hl">100 qualified sales calls</span></span> <span class="sd-hero__line">with decision makers in your market.</span></h1>
             <p class="sd-hero__promise">In 90 days, or you don't pay.</p>
             <p class="sd-lead">We verify the real buyers in your market, run outbound email from dedicated domains, call every interested reply by phone, and put qualified decision makers straight on your calendar.</p>
+            <div class="sd-video sd-vsl" data-wistia="" hidden>
+              <button type="button" aria-label="Play Spotter Digital overview, 2 minutes">
+                <img src="assets/vsl.jpg" alt="" width="960" height="540" loading="lazy">
+                <span class="sd-video__play">
+                  <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3v18l15-9z"/></svg>
+                </span>
+              </button>
+            </div>
+            <script>
+              const overview = document.querySelector('.sd-vsl');
+              const mediaId = overview.dataset.wistia;
+              if (mediaId) {
+                overview.hidden = false;
+                overview.querySelector('button').addEventListener('click', () => {
+                  const player = document.createElement('iframe');
+                  player.title = 'Spotter Digital overview';
+                  player.allow = 'autoplay; fullscreen; picture-in-picture';
+                  player.src = 'https://fast.wistia.net/embed/iframe/' + mediaId + '?autoPlay=true&playsinline=true';
+                  overview.replaceChildren(player);
+                  player.focus();
+                });
+              }
+            </script>
             <div class="sd-hero__actions">
               <div class="sd-hero__buttons">
                 <a class="sd-btn sd-btn--primary" href="#book">
