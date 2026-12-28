@@ -54,46 +54,72 @@
     </header>
 
     <main id="main">
-      <!-- 1. Hero: the promise and one call to action.
+      <!-- 1. Hero: side by side on the dark ground. Text and button left, the framed video right, the paragraph under the video.
            PROMISE NUMBER: the number and the 90 days appear only in this h1, the promise line under it and the head tags marked above. -->
-      <section class="sd-hero sd-hero--center" id="top">
+      <section class="sd-hero sd-hero--side sd-section--navy" id="top">
         <div class="sd-container">
-          <div class="sd-hero__copy">
-            <h1 class="sd-display sd-hero__headline"><span class="sd-hero__line">We'll book you</span> <span class="sd-hero__big"><span class="sd-hl">100 qualified sales calls</span></span> <span class="sd-hero__line">with decision makers in your market.</span></h1>
-            <p class="sd-hero__promise">In 90 days, or you don't pay.</p>
-            <p class="sd-lead">We verify the real buyers in your market, run outbound email from dedicated domains, call every interested reply by phone, and put qualified decision makers straight on your calendar.</p>
-            <div class="sd-video sd-vsl" data-wistia="vd4c4ow5w9" hidden>
-              <button type="button" aria-label="Play Spotter Digital overview, 2 minutes">
-                <img src="assets/vsl.jpg" alt="" width="1600" height="900" loading="lazy">
-                <span class="sd-video__play">
-                  <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3v18l15-9z"/></svg>
-                </span>
-              </button>
+          <div class="sd-vhero">
+            <div class="sd-vhero__say">
+              <h1 class="sd-display sd-hero__headline"><span class="sd-hero__line">We'll book you</span> <span class="sd-hero__big"><span class="sd-hl">100&nbsp;qualified sales&nbsp;calls</span></span> <span class="sd-hero__line">with decision makers in your market.</span></h1>
+              <p class="sd-hero__promise">In 90 days, or you don't pay.</p>
+            </div>
+            <div class="sd-player" data-wistia="vd4c4ow5w9" hidden>
+              <div class="sd-player__screen">
+                <img src="assets/vsl-cover.jpg" srcset="assets/vsl-cover-800.jpg 800w, assets/vsl-cover.jpg 1600w" sizes="(min-width: 1080px) 772px, 92vw" alt="" width="1600" height="900" fetchpriority="high">
+                <button type="button" aria-label="Play Spotter Digital overview, 2 minutes">
+                  <span class="sd-player__bar" aria-hidden="true">
+                    <span class="sd-player__play"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"/></svg></span>
+                    <span class="sd-player__title">How it works</span>
+                    <span class="sd-player__time">2:01</span>
+                  </span>
+                </button>
+              </div>
             </div>
             <script>
-              const overview = document.querySelector('.sd-vsl');
-              const mediaId = overview.dataset.wistia;
-              if (mediaId) {
-                overview.hidden = false;
-                overview.querySelector('button').addEventListener('click', () => {
-                  const player = document.createElement('iframe');
-                  player.title = 'Spotter Digital overview';
-                  player.allow = 'autoplay; fullscreen; picture-in-picture';
-                  player.src = 'https://fast.wistia.net/embed/iframe/' + mediaId + '?autoPlay=true&playsinline=true&captionsDefault=false&playerColor=004f4d';
-                  overview.replaceChildren(player);
-                  player.focus();
+              // Nothing loads from Wistia until the click. The cover stays under the player, so nothing flashes or moves.
+              // The player sits in the page, not in an iframe: Safari does not pass the click into an iframe and would start it muted.
+              (function () {
+                var box = document.querySelector('.sd-player');
+                var id = box.dataset.wistia;
+                function load(src, type) {
+                  var s = document.createElement('script');
+                  s.src = src;
+                  s.async = true;
+                  if (type) s.type = type;
+                  document.head.appendChild(s);
+                }
+                box.hidden = false;
+                box.querySelector('button').addEventListener('click', function () {
+                  var video = document.createElement('wistia-player');
+                  video.setAttribute('media-id', id);
+                  video.setAttribute('autoplay', '');
+                  video.setAttribute('playsinline', '');
+                  video.setAttribute('player-color', '004f4d');
+                  video.setAttribute('aria-label', 'Spotter Digital overview');
+                  video.tabIndex = -1;
+                  // If a browser still starts it muted, show the whole player so Wistia's sound button is not cropped.
+                  // Only at the start: muting it later must not move the picture.
+                  function sound() {
+                    if (!video.muted) box.classList.remove('is-muted');
+                    else if (video.currentTime < 1) box.classList.add('is-muted');
+                  }
+                  video.addEventListener('play', sound);
+                  video.addEventListener('mute-change', sound);
+                  this.replaceWith(video);
+                  video.focus({ preventScroll: true });
+                  load('https://fast.wistia.com/player.js');
+                  load('https://fast.wistia.com/embed/' + id + '.js', 'module');
                 });
-              }
+              })();
             </script>
-            <div class="sd-hero__actions">
-              <div class="sd-hero__buttons">
-                <a class="sd-btn sd-btn--primary" href="#book">
-                  See if your market qualifies
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-                </a>
-              </div>
-              <p class="sd-hero__note">For B2B companies with 20+ employees / Live market count on call one</p>
+            <div class="sd-vhero__act">
+              <a class="sd-btn sd-btn--primary" href="#book">
+                See if your market qualifies
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </a>
+              <p class="sd-hero__note">For B2B companies with 20+ employees&nbsp;/ Live market count on call one</p>
             </div>
+            <p class="sd-lead">We verify the real buyers in your market, run outbound email from dedicated domains, call every interested reply by phone, and put qualified decision makers straight on your calendar.</p>
           </div>
         </div>
 
