@@ -1549,56 +1549,148 @@ a {
   --offset: rgba(110, 224, 200, 0.35);
 }
 
+/* First screen (1080px and up): nav, hero and strip fill the window exactly.
+   Everything in the hero is sized in --u, a hundredth of the content column. --u takes the smaller
+   of what the width and the height allow, so the video never pushes the button or the strip off
+   screen, and stops at 22px. The nav (.sd-nav--wide) uses the same column. */
 @media (min-width: 1080px) {
-  .sd-hero--side .sd-vhero {
-    grid-template-columns: minmax(320px, 1fr) minmax(0, 772px);
-    grid-template-rows: 1fr auto auto 1fr auto;
-    gap: 0 var(--s-7);
+  :root {
+    --screen: 100vh;
+    --nav-h: 67px;
+    --strip-h: 92px;
+    --u: clamp(
+      9px,
+      min(
+        0.6vw + 3.9px,
+        (100vw - 95px) / 100,
+        (var(--screen) * 0.936 - var(--nav-h) - var(--strip-h) - 44px) / 42.8
+      ),
+      22px
+    );
   }
 
+  @supports (height: 1svh) {
+    :root {
+      --screen: 100svh;
+    }
+  }
+
+  .sd-nav--wide .sd-container,
+  .sd-hero--side .sd-container {
+    max-width: calc(100 * var(--u) + 2 * var(--gutter));
+  }
+
+  /* On a very tall window the hero stops growing instead of floating in empty space. */
   .sd-hero--side {
-    --out: clamp(var(--s-7), 7.2svh, var(--s-9));
+    display: flex;
+    flex-direction: column;
+    min-height: min(var(--screen) - var(--nav-h), 88 * var(--u), 1500px);
+    padding-top: 0;
   }
 
-  .sd-hero--side .sd-hero-strip {
-    margin-top: var(--out);
+  .sd-hero--side > .sd-container {
+    flex: 1;
+    display: grid;
+    align-content: center;
+    padding-block: 24px;
+  }
+
+  .sd-hero--side .sd-vhero {
+    grid-template-columns: minmax(0, 1fr) calc(64 * var(--u));
+    grid-template-rows: 1fr auto auto 1fr auto;
+    gap: 0 calc(4 * var(--u));
+  }
+
+  .sd-hero--side .sd-vhero__say {
+    grid-area: 2 / 1;
+    gap: calc(1.5 * var(--u));
   }
 
   .sd-hero--side .sd-hero__headline {
-    font-size: min(3.1vw, 44px);
-  }
-
-  .sd-hero--side .sd-hero__promise {
-    font-size: min(1.72vw, 25px);
+    font-size: calc(4.1 * var(--u));
   }
 
   .sd-hero--side .sd-hero__line:last-child {
     display: inline;
   }
 
-  .sd-hero--side .sd-hero__note {
-    font-size: min(0.75rem, 13px);
-    letter-spacing: 0.04em;
-  }
-
-  .sd-hero--side .sd-vhero__say {
-    grid-area: 2 / 1;
+  .sd-hero--side .sd-hero__promise {
+    font-size: calc(2.3 * var(--u));
   }
 
   .sd-hero--side .sd-vhero__act {
     grid-area: 3 / 1;
-    margin-top: var(--s-7);
+    gap: calc(1.4 * var(--u));
+    margin-top: calc(3.8 * var(--u));
+  }
+
+  .sd-hero--side .sd-btn {
+    min-height: calc(4.2 * var(--u));
+    padding: 0 calc(2 * var(--u));
+    font-size: clamp(15px, 1.38 * var(--u), 26px);
+  }
+
+  .sd-hero--side .sd-btn svg {
+    width: 1em;
+    height: 1em;
+  }
+
+  .sd-hero--side .sd-hero__note {
+    font-size: clamp(11px, 1.02 * var(--u), 18px);
+    letter-spacing: 0.04em;
+    text-wrap: balance;
   }
 
   .sd-hero--side .sd-player {
+    /* Wistia's control bar is 48px tall on a big player. */
+    --rail: clamp(40px, 2.6 * var(--u), 48px);
     grid-area: 1 / 2 / 5 / 3;
     align-self: center;
+  }
+
+  /* The play bar grows more slowly than the video. */
+  .sd-hero--side .sd-player__bar {
+    max-height: 80px;
+  }
+
+  .sd-hero--side .sd-player__title {
+    font-size: clamp(17px, 1.65 * var(--u), 26px);
+  }
+
+  .sd-hero--side .sd-player__time {
+    font-size: clamp(14px, 1.25 * var(--u), 20px);
   }
 
   .sd-hero--side .sd-lead {
     grid-area: 5 / 2;
     max-width: none;
-    margin-top: var(--s-6);
+    margin-top: calc(2.4 * var(--u));
+    font-size: clamp(14px, 1.38 * var(--u), 26px);
+    line-height: 1.5;
+  }
+
+  .sd-hero--side .sd-hero-strip {
+    margin-top: 0;
+  }
+
+  .sd-hero--side .sd-hero-strip__cell {
+    padding-block: calc(1.8 * var(--u));
+  }
+
+  .sd-hero--side .sd-hero-strip__cell:not(:first-child) {
+    padding-left: min(1.5 * var(--u), 24px);
+  }
+
+  .sd-hero--side .sd-hero-strip__cell:not(:last-child) {
+    padding-right: min(1.5 * var(--u), 24px);
+  }
+
+  .sd-hero--side .sd-hero-strip__k {
+    font-size: clamp(11px, 0.9 * var(--u), 16px);
+  }
+
+  .sd-hero--side .sd-hero-strip__v {
+    font-size: clamp(13.5px, 1.22 * var(--u), 24px);
   }
 }
 /* End hero with the VSL */
