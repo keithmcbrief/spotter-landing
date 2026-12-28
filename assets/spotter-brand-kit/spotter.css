@@ -844,6 +844,44 @@ a {
   border: 0;
 }
 
+.sd-vsl {
+  max-width: 640px;
+}
+
+.sd-vsl button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
+
+.sd-vsl button:focus-visible {
+  outline: 4px solid var(--accent);
+  outline-offset: -5px;
+}
+
+.sd-vsl img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sd-vsl .sd-video__play {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: var(--white);
+  border: 2px solid var(--white);
+}
+
+.sd-vsl button:is(:hover, :focus-visible, :active) .sd-video__play {
+  background: var(--accent-strong);
+}
+
 .sd-video__slot {
   position: absolute;
   inset: 0;
