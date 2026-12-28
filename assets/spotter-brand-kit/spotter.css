@@ -873,6 +873,13 @@ a {
   left: 50%;
   bottom: 10%;
   transform: translateX(-50%);
+  background: var(--accent);
+  color: var(--white);
+  border: 2px solid var(--white);
+}
+
+.sd-vsl button:is(:hover, :focus-visible, :active) .sd-video__play {
+  background: var(--accent-strong);
 }
 
 .sd-video__slot {
