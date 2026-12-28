@@ -1363,6 +1363,277 @@ a {
   gap: var(--s-2);
 }
 
+/* Hero versions for the VSL (2026-12-28): --stage (A, centered) and --side (B, text left, video right).
+   Two gaps only: --in inside a group (headline and promise, button and note) and
+   --out between groups (nav, text, video, button, paragraph, strip). */
+.sd-hero--stage,
+.sd-hero--side {
+  --in: var(--s-4);
+  --out: var(--s-6);
+  padding-top: var(--out);
+}
+
+.sd-hero--stage .sd-hero-strip,
+.sd-hero--side .sd-hero-strip {
+  margin-top: var(--s-8);
+}
+
+.sd-vhero,
+.sd-vhero__say,
+.sd-vhero__act {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--in);
+}
+
+.sd-vhero {
+  gap: var(--out);
+}
+
+.sd-vhero .sd-hero__headline {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.sd-vhero .sd-lead {
+  font-size: 1.0625rem;
+}
+
+/* Player: the button's own language, an ink edge and a hard offset. A 16:9 picture with a rail
+   under it. Wistia centers the picture in a frame taller than 16:9, so the iframe is one rail
+   taller at each end: the top one is cropped and the control bar sits in the bottom one, clear
+   of the captions. */
+.sd-player {
+  --rail: 40px;
+  --edge: var(--ink);
+  --offset: var(--accent);
+  border: 1px solid var(--edge);
+  box-shadow: 6px 6px 0 var(--offset);
+}
+
+.sd-player[hidden] {
+  display: none;
+}
+
+.sd-player__screen {
+  position: relative;
+  padding-bottom: var(--rail);
+  overflow: hidden;
+  background: #000;
+}
+
+.sd-player img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.sd-player iframe {
+  position: absolute;
+  top: calc(-1 * var(--rail));
+  left: 0;
+  width: 100%;
+  height: calc(100% + var(--rail));
+  border: 0;
+}
+
+.sd-player button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* The title bar covers the caption burned into the cover frame. */
+.sd-player__bar {
+  position: absolute;
+  inset: calc((100% - var(--rail)) * 0.87) 0 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding-right: var(--s-5);
+  background: var(--night);
+  color: var(--on-dark);
+}
+
+.sd-player__play {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  aspect-ratio: 1.25;
+  background: var(--accent-on-dark);
+  color: var(--ink);
+  transition: background-color var(--dur-fast) ease;
+}
+
+.sd-player__play svg {
+  width: 42%;
+}
+
+.sd-player__title {
+  font-size: clamp(1.0625rem, 0.9rem + 0.6vw, 1.375rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.sd-player__time {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-dark-muted);
+}
+
+/* An empty track, so the bar reads as a player */
+.sd-player__bar::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--obsidian-rule);
+}
+
+.sd-player button:is(:hover, :focus-visible) .sd-player__play {
+  background: var(--white);
+}
+
+.sd-player button:focus-visible {
+  outline: none;
+}
+
+.sd-player:has(button:focus-visible) {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 10px;
+}
+
+@media (max-width: 479px) {
+  .sd-vhero .sd-btn {
+    width: 100%;
+  }
+}
+
+/* A: centered */
+.sd-hero--stage .sd-vhero {
+  justify-items: center;
+  text-align: center;
+}
+
+.sd-hero--stage :is(.sd-vhero__say, .sd-vhero__act) {
+  justify-items: center;
+}
+
+.sd-hero--stage .sd-player {
+  width: 100%;
+  max-width: 870px;
+}
+
+.sd-hero--stage .sd-lead {
+  max-width: 60ch;
+  text-wrap: balance;
+}
+
+/* B: side by side */
+.sd-hero--side::before {
+  content: none;
+}
+
+.sd-hero--side {
+  background: radial-gradient(56% 80% at 78% 30%, rgba(0, 79, 77, 0.55), transparent 74%), var(--night);
+}
+
+.sd-hero--side .sd-hero__big .sd-hl {
+  color: var(--accent-text);
+  box-shadow: none;
+}
+
+.sd-hero--side .sd-hero__note {
+  color: var(--fg-muted);
+}
+
+.sd-hero--side .sd-vhero__act {
+  justify-items: start;
+}
+
+.sd-hero--side .sd-player {
+  --edge: rgba(110, 224, 200, 0.35);
+  --offset: rgba(110, 224, 200, 0.35);
+}
+
+@media (min-width: 1080px) {
+  .sd-hero--stage {
+    --out: clamp(var(--s-6), 4.4svh, var(--s-8));
+  }
+
+  .sd-hero--stage .sd-hero__headline {
+    font-size: min(3.75vw, 54px);
+  }
+
+  /* A short laptop screen gives the video a little less, so the button still shows. */
+  .sd-hero--stage .sd-player {
+    width: clamp(750px, (100svh - 455px) * 16 / 9, 870px);
+  }
+
+  .sd-hero--side .sd-vhero {
+    grid-template-columns: minmax(320px, 1fr) minmax(0, 772px);
+    grid-template-rows: 1fr auto auto 1fr auto;
+    gap: 0 var(--s-7);
+  }
+
+  .sd-hero--side {
+    --out: clamp(var(--s-7), 7.2svh, var(--s-9));
+  }
+
+  .sd-hero--side .sd-hero-strip {
+    margin-top: var(--out);
+  }
+
+  .sd-hero--side .sd-hero__headline {
+    font-size: min(3.1vw, 44px);
+  }
+
+  .sd-hero--side .sd-hero__promise {
+    font-size: min(1.72vw, 25px);
+  }
+
+  .sd-hero--side .sd-hero__line:last-child {
+    display: inline;
+  }
+
+  .sd-hero--side .sd-hero__note {
+    font-size: min(0.75rem, 13px);
+    letter-spacing: 0.04em;
+  }
+
+  .sd-hero--side .sd-vhero__say {
+    grid-area: 2 / 1;
+  }
+
+  .sd-hero--side .sd-vhero__act {
+    grid-area: 3 / 1;
+    margin-top: var(--s-7);
+  }
+
+  .sd-hero--side .sd-player {
+    grid-area: 1 / 2 / 5 / 3;
+    align-self: center;
+  }
+
+  .sd-hero--side .sd-lead {
+    grid-area: 5 / 2;
+    max-width: none;
+    margin-top: var(--s-6);
+  }
+}
+
+@media (min-width: 1600px) and (min-height: 1100px) {
+  .sd-hero--stage .sd-hero__headline {
+    font-size: 62px;
+  }
+}
+/* End hero versions */
+
 #video {
   scroll-margin-top: 104px;
 }
