@@ -67,8 +67,9 @@
               <div class="sd-player__screen">
                 <img src="assets/vsl-cover.jpg" srcset="assets/vsl-cover-800.jpg 800w, assets/vsl-cover.jpg 1600w, assets/vsl-cover-1920.jpg 1920w" sizes="(min-width: 1080px) 60vw, 92vw" alt="" width="1600" height="900" fetchpriority="high">
                 <button type="button" aria-label="Play Spotter Digital overview, 2 minutes 6 seconds">
+                  <span class="sd-player__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"/></svg></span>
+                  <span class="sd-player__sound" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="m17 9.5 5 5m0-5-5 5"/></svg>Tap for sound</span>
                   <span class="sd-player__bar" aria-hidden="true">
-                    <span class="sd-player__play"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"/></svg></span>
                     <span class="sd-player__title">How it works</span>
                     <span class="sd-player__time">2:06</span>
                   </span>
@@ -76,11 +77,21 @@
               </div>
             </div>
             <script>
-              // Nothing loads from Wistia until the click. The cover stays under the player, so nothing flashes or moves.
-              // The player sits in the page, not in an iframe: Safari does not pass the click into an iframe and would start it muted.
+              // Three layers, bottom to top: the Wistia player, a light silent copy of the video, the thumbnail.
+              // After load the silent copy plays and the thumbnail fades off it. One tap plays Wistia from 0:00 with sound.
+              // Wistia is fetched before the tap because iPhones only allow sound when play() runs inside the tap itself.
+              // Autoplay refused, reduced motion, data saver or a stall: the thumbnail and its play button stay.
               (function () {
                 var box = document.querySelector('.sd-player');
+                var screen = box.querySelector('.sd-player__screen');
+                var button = box.querySelector('button');
                 var id = box.dataset.wistia;
+                var playLabel = button.getAttribute('aria-label');
+                var net = navigator.connection || {};
+                var saveData = net.saveData || /2g/.test(net.effectiveType);
+                var still = matchMedia('(prefers-reduced-motion: reduce)');
+                var clip, video, stall, inView = false, tapped = false;
+
                 function load(src, type) {
                   var s = document.createElement('script');
                   s.src = src;
@@ -88,15 +99,19 @@
                   if (type) s.type = type;
                   document.head.appendChild(s);
                 }
-                box.hidden = false;
-                box.querySelector('button').addEventListener('click', function () {
-                  var video = document.createElement('wistia-player');
+
+                // The Wistia player, waiting under the picture. It counts a play only when someone taps.
+                function addPlayer() {
+                  if (video) return;
+                  video = document.createElement('wistia-player');
                   video.setAttribute('media-id', id);
-                  video.setAttribute('autoplay', '');
                   video.setAttribute('playsinline', '');
+                  video.setAttribute('preload', 'metadata');
                   video.setAttribute('player-color', '004f4d');
                   video.setAttribute('aria-label', 'Spotter Digital overview');
+                  if (tapped) video.setAttribute('autoplay', '');
                   video.tabIndex = -1;
+                  video.inert = !tapped;
                   // If a browser still starts it muted, show the whole player so Wistia's sound button is not cropped.
                   // Only at the start: muting it later must not move the picture.
                   function sound() {
@@ -105,11 +120,123 @@
                   }
                   video.addEventListener('play', sound);
                   video.addEventListener('mute-change', sound);
-                  this.replaceWith(video);
-                  video.focus({ preventScroll: true });
+                  screen.prepend(video);
                   load('https://fast.wistia.com/player.js');
                   load('https://fast.wistia.com/embed/' + id + '.js', 'module');
+                }
+
+                function showThumbnail() {
+                  clearTimeout(stall);
+                  box.classList.remove('is-silent');
+                  button.setAttribute('aria-label', playLabel);
+                }
+
+                function dropClip() {
+                  if (!clip) return;
+                  var old = clip;
+                  clip = null;
+                  showThumbnail();
+                  old.pause();
+                  // After the thumbnail has faded back in. Emptying it stops the download.
+                  setTimeout(function () {
+                    old.removeAttribute('src');
+                    old.load();
+                    old.remove();
+                  }, 400);
+                  addPlayer();
+                }
+
+                function watch(ms) {
+                  clearTimeout(stall);
+                  stall = setTimeout(dropClip, ms);
+                }
+
+                function playClip() {
+                  if (!clip || tapped || clip.ended) return;
+                  if (!inView || document.hidden) {
+                    clearTimeout(stall);
+                    clip.pause();
+                    return;
+                  }
+                  if (!clip.paused) return;
+                  watch(box.classList.contains('is-silent') ? 4000 : 10000);
+                  clip.play().catch(function (e) {
+                    // AbortError only means we paused it ourselves.
+                    if (e.name !== 'AbortError') dropClip();
+                  });
+                }
+
+                function addClip() {
+                  if (tapped) return;
+                  if (saveData) return;
+                  if (still.matches) return addPlayer();
+                  clip = document.createElement('video');
+                  clip.muted = true;
+                  clip.setAttribute('muted', '');
+                  clip.setAttribute('playsinline', '');
+                  clip.setAttribute('aria-hidden', 'true');
+                  clip.tabIndex = -1;
+                  clip.disableRemotePlayback = true;
+                  clip.src = 'assets/vsl-silent-' + (box.clientWidth > 640 ? 720 : 540) + '.mp4';
+                  clip.addEventListener('timeupdate', function () {
+                    if (this !== clip || tapped || clip.paused || !clip.currentTime) return;
+                    watch(4000);
+                    box.style.setProperty('--played', clip.currentTime / clip.duration);
+                    if (box.classList.contains('is-silent')) return;
+                    box.classList.add('is-silent');
+                    button.setAttribute('aria-label', 'Tap for sound: Spotter Digital overview, 2 minutes 6 seconds');
+                    addPlayer();
+                  });
+                  clip.addEventListener('ended', dropClip);
+                  clip.addEventListener('error', dropClip);
+                  still.addEventListener('change', dropClip);
+                  screen.insertBefore(clip, screen.querySelector('img'));
+                  document.addEventListener('visibilitychange', playClip);
+                  new IntersectionObserver(function (entries) {
+                    inView = entries[entries.length - 1].intersectionRatio >= 0.25;
+                    playClip();
+                  }, { threshold: [0, 0.25] }).observe(box);
+                }
+
+                // Swap only once Wistia is really playing, so there is no black frame between the two.
+                function reveal(since) {
+                  if (!(video.currentTime > 0) && Date.now() - since < 30000) {
+                    return requestAnimationFrame(function () { reveal(since); });
+                  }
+                  if (!customElements.get('wistia-player')) {
+                    // Wistia is blocked or down: back to the thumbnail instead of an empty box.
+                    tapped = false;
+                    video.removeAttribute('autoplay');
+                    video.inert = true;
+                    box.classList.remove('is-starting');
+                    return dropClip();
+                  }
+                  box.classList.add('is-on');
+                  if (clip) clip.remove();
+                  clip = null;
+                  button.remove();
+                  video.focus({ preventScroll: true });
+                }
+
+                box.hidden = false;
+                button.addEventListener('click', function () {
+                  if (tapped) return;
+                  tapped = true;
+                  if (video) video.inert = false;
+                  clearTimeout(stall);
+                  box.classList.add('is-starting');
+                  if (video && customElements.get('wistia-player')) video.play();
+                  else if (video) video.setAttribute('autoplay', '');
+                  else addPlayer();
+                  if (clip) {
+                    // Wait on the first frame, the one Wistia starts from.
+                    clip.pause();
+                    if (box.classList.contains('is-silent')) clip.currentTime = 0;
+                  }
+                  reveal(Date.now());
                 });
+                if (document.readyState === 'complete') addClip();
+                else window.addEventListener('load', addClip);
               })();
             </script>
             <div class="sd-vhero__act">
