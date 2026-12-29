@@ -1420,13 +1420,28 @@ a {
   background: #000;
 }
 
+/* Bottom to top: the Wistia player, the silent copy, the thumbnail, the button. */
 .sd-player img {
+  position: relative;
+  z-index: 2;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  /* Keeps the caption burned into the cover frame behind the play bar. */
-  transform: scale(1.1);
-  transform-origin: 50% 0;
+  transition: opacity 0.25s linear;
+}
+
+.sd-player:is(.is-silent, .is-on) img {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sd-player video {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
 }
 
 .sd-player wistia-player {
@@ -1439,6 +1454,12 @@ a {
   outline: none;
 }
 
+/* Waiting for the tap */
+.sd-player wistia-player[inert] {
+  visibility: hidden;
+  opacity: 0;
+}
+
 .sd-player.is-muted wistia-player {
   top: 0;
   height: 100%;
@@ -1446,6 +1467,7 @@ a {
 
 .sd-player button {
   position: absolute;
+  z-index: 3;
   inset: 0;
   width: 100%;
   padding: 0;
@@ -1453,57 +1475,111 @@ a {
   background: none;
   font: inherit;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .sd-player__bar {
   position: absolute;
   inset: auto 0 0;
-  height: calc(9.5% + 25.4px);
-  min-height: 46px;
+  height: var(--rail);
   display: flex;
   align-items: center;
   gap: var(--s-4);
-  padding-right: var(--s-5);
+  padding-inline: var(--s-4);
   background: var(--night);
   color: var(--on-dark);
 }
 
-.sd-player__play {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  aspect-ratio: 1.25;
+/* On his shirt, under the face: he sits left of the middle in the thumbnail. */
+.sd-player__play,
+.sd-player__sound {
+  position: absolute;
   background: var(--accent-on-dark);
   color: var(--ink);
+  box-shadow: 4px 4px 0 var(--accent);
   transition: background-color var(--dur-fast) ease;
 }
 
+.sd-player__play {
+  --w: 64px;
+  display: grid;
+  place-items: center;
+  left: 43%;
+  bottom: calc(var(--rail) + (100% - var(--rail)) * 0.08);
+  width: var(--w);
+  aspect-ratio: 1.25;
+  margin-left: calc(var(--w) / -2);
+}
+
 .sd-player__play svg {
-  width: 42%;
+  width: 46%;
+}
+
+/* Above the caption line, where the video never shows anything. */
+.sd-player__sound {
+  display: none;
+  align-items: center;
+  gap: 0.5em;
+  left: 4%;
+  bottom: calc(var(--rail) + (100% - var(--rail)) * 0.17);
+  padding: 0.5em 0.8em 0.5em 0.6em;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.sd-player__sound svg {
+  width: 1.4em;
+}
+
+.sd-player.is-silent .sd-player__play {
+  display: none;
+}
+
+.sd-player.is-silent .sd-player__sound {
+  display: flex;
+}
+
+/* Between the tap and the first frame with sound */
+.sd-player.is-starting :is(.sd-player__play, .sd-player__sound) {
+  animation: sd-player-wait 0.8s 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes sd-player-wait {
+  to {
+    opacity: 0.45;
+  }
 }
 
 .sd-player__title {
-  font-size: clamp(1.0625rem, 0.9rem + 0.6vw, 1.375rem);
+  font-size: 1.0625rem;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .sd-player__time {
+  order: 1;
   font-family: var(--font-mono);
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
   color: var(--on-dark-muted);
 }
 
-/* An empty track, so the bar reads as a player */
+/* The track. It fills while the silent copy plays. */
 .sd-player__bar::after {
   content: "";
   flex: 1;
   height: 2px;
-  background: var(--obsidian-rule);
+  background: linear-gradient(var(--accent-on-dark) 0 0) 0 / calc(var(--played, 0) * 100%) no-repeat var(--obsidian-rule);
 }
 
-.sd-player button:is(:hover, :focus-visible) .sd-player__play {
+.sd-player:not(.is-silent) .sd-player__bar::after {
+  background-size: 0;
+}
+
+.sd-player button:is(:hover, :focus-visible) :is(.sd-player__play, .sd-player__sound) {
   background: var(--white);
 }
 
@@ -1648,17 +1724,20 @@ a {
     align-self: center;
   }
 
-  /* The play bar grows more slowly than the video. */
-  .sd-hero--side .sd-player__bar {
-    max-height: 80px;
+  .sd-hero--side .sd-player__play {
+    --w: clamp(72px, 6.2 * var(--u), 112px);
+  }
+
+  .sd-hero--side .sd-player__sound {
+    font-size: clamp(16px, 1.65 * var(--u), 28px);
   }
 
   .sd-hero--side .sd-player__title {
-    font-size: clamp(17px, 1.65 * var(--u), 26px);
+    font-size: clamp(16px, 1.3 * var(--u), 22px);
   }
 
   .sd-hero--side .sd-player__time {
-    font-size: clamp(14px, 1.25 * var(--u), 20px);
+    font-size: clamp(14px, 1.1 * var(--u), 18px);
   }
 
   .sd-hero--side .sd-lead {
