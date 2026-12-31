@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cold Email ROI Calculator | Spotter Digital</title>
-<meta name="description" content="See how many qualified calls your cold email system books each quarter, and the new revenue that follows.">
+<meta name="description" content="Estimate qualified calls that happen each quarter and the client lifetime value that follows.">
 
 <!-- Favicon -->
 <link rel="icon" type="image/png" sizes="32x32" href="assets/spotter-brand-kit/favicon/favicon-32x32.png">
@@ -170,15 +170,15 @@
   hr.rule{border:none;border-top:1px solid var(--d-line);margin:0}
 
   /* pipeline strip */
-  .pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;
-    gap:clamp(3px,.5vw,9px)}
+  .pipe{display:grid;grid-template-columns:repeat(4,1fr auto) 1fr;align-items:center;
+    gap:clamp(3px,.45vw,8px)}
   .pipe .node{display:flex;flex-direction:column;gap:3px}
   .pipe .node .v{font-family:var(--sans);font-weight:500;letter-spacing:-.03em;
-    font-size:clamp(1.3rem,2.2vw,2rem);line-height:1;font-variant-numeric:tabular-nums}
-  .pipe .node .k{font-family:var(--mono);font-size:clamp(8px,.7vw,9.5px);letter-spacing:.14em;
+    font-size:clamp(1.1rem,1.85vw,1.75rem);line-height:1;font-variant-numeric:tabular-nums}
+  .pipe .node .k{font-family:var(--mono);font-size:clamp(8px,.68vw,9.5px);letter-spacing:.12em;
     text-transform:uppercase;color:rgba(255,255,255,.5)}
   .pipe .arr{color:rgba(255,255,255,.35);display:grid;place-items:center}
-  .pipe .arr svg{width:clamp(14px,1.2vw,18px);height:auto}
+  .pipe .arr svg{width:clamp(12px,1.05vw,16px);height:auto}
 
   /* over time */
   .over .cap,.metrics .cap{font-family:var(--mono);font-size:clamp(8.5px,.72vw,10px);
@@ -195,17 +195,17 @@
 
   /* metrics footer */
   .metrics{margin-top:auto}
-  .metrics .row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,22px)}
+  .metrics .row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.2vw,20px)}
   .metric{display:flex;flex-direction:column;gap:3px}
-  .metric .k{font-family:var(--mono);font-size:clamp(8.5px,.72vw,10px);letter-spacing:.14em;
+  .metric .k{font-family:var(--mono);font-size:clamp(8.5px,.7vw,10px);letter-spacing:.12em;
     text-transform:uppercase;color:rgba(255,255,255,.5)}
   .metric .v{font-family:var(--sans);font-weight:500;letter-spacing:-.03em;
-    font-size:clamp(1.4rem,2.4vw,2.1rem);line-height:1;font-variant-numeric:tabular-nums}
+    font-size:clamp(1.25rem,2vw,1.85rem);line-height:1;font-variant-numeric:tabular-nums}
   .metric .v.pos{color:#7fb8b2}
   .metric .v.muted{color:rgba(255,255,255,.4)}
 
   /* ---------- responsive ---------- */
-  @media (min-width:901px) and (min-height:640px){
+  @media (min-width:901px) and (min-height:820px){
     body{overflow:hidden}
     .wrap{height:100dvh}
   }
@@ -234,7 +234,11 @@
     .topbar-tag{display:none}
   }
   @media (max-width:560px){
-    .pipe .node .v{font-size:1.5rem}
+    .pipe{grid-template-columns:repeat(2,1fr);gap:12px 16px}
+    .pipe .arr{display:none}
+    .pipe .node .v{font-size:1.35rem}
+    .metrics .row{grid-template-columns:1fr 1fr;gap:14px}
+    .metric .v{font-size:1.35rem}
   }
 </style>
 </head>
@@ -247,8 +251,8 @@
         <b>Spotter Digital</b>
       </a>
       <div class="topbar-r">
-        <span class="topbar-tag">Revenue Leak Estimator</span>
-        <a href="index.html#book-call" class="vk-btn vk-btn-blue">
+        <span class="topbar-tag">Client LTV Estimator</span>
+        <a href="/#book" class="vk-btn vk-btn-blue">
           <span>Book a free strategy call</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
         </a>
@@ -259,7 +263,7 @@
     <section class="intro anim d1">
       <span class="vk-pill live"><span class="dot"></span>Cold email engine · Live</span>
       <h1>Cold email ROI, <em>dollarized.</em></h1>
-      <p>Set your campaign inputs and watch the qualified calls your system books each quarter, and the new revenue that follows.</p>
+      <p>Set your campaign inputs to estimate qualified calls that happen each quarter and the client lifetime value that follows. You only pay for qualified calls that actually happen.</p>
     </section>
 
     <!-- main -->
@@ -274,19 +278,24 @@
             <span class="hint">Total emails sent across all inboxes each month.</span>
           </div>
           <div class="field">
-            <label for="reply">Reply rate</label>
+            <label for="reply">Positive reply rate</label>
             <div class="control suf"><input id="reply" inputmode="decimal" value="1.5"><span class="affix suf">%</span></div>
             <span class="hint">The % of emails that earn a positive reply. Driven by offer strength, targeting, and copy.</span>
           </div>
           <div class="field">
-            <label for="cb">Call Booking %</label>
+            <label for="cb">Call booking rate</label>
             <div class="control suf"><input id="cb" inputmode="decimal" value="50"><span class="affix suf">%</span></div>
-            <span class="hint">The % of positive replies you convert into booked calls. 1 call from 5 replies is a 20% CB%.</span>
+            <span class="hint">The % of positive replies you convert into booked calls. 1 call from 5 replies is 20%.</span>
+          </div>
+          <div class="field">
+            <label for="show">Qualified show rate</label>
+            <div class="control suf"><input id="show" inputmode="decimal" value="80"><span class="affix suf">%</span></div>
+            <span class="hint">The % of booked calls that are qualified and actually happen. No-shows and off-fit contacts do not count.</span>
           </div>
           <div class="field">
             <label for="close">Close rate</label>
             <div class="control suf"><input id="close" inputmode="decimal" value="20"><span class="affix suf">%</span></div>
-            <span class="hint">Booked calls that turn into paying clients.</span>
+            <span class="hint">Qualified calls that happen and turn into paying clients.</span>
           </div>
           <div class="field">
             <label for="ltv">Average client LTV</label>
@@ -294,9 +303,9 @@
             <span class="hint">Lifetime value of one closed client.</span>
           </div>
           <div class="field">
-            <label for="cost">Cost per booked call</label>
+            <label for="cost">Cost per qualified call</label>
             <div class="control pre"><span class="affix pre">$</span><input id="cost" inputmode="numeric" value="0"></div>
-            <span class="hint">You only pay for booked calls — pure performance.</span>
+            <span class="hint">You only pay for qualified calls that actually happen. No-shows and off-fit contacts do not count. Leave 0 if you do not have a quote yet.</span>
           </div>
         </div>
       </section>
@@ -306,9 +315,9 @@
         <span class="vk-pill vk-pill-light"><span class="dot"></span>Payoff · per quarter</span>
 
         <div class="hero">
-          <div class="cap">Net revenue added · per quarter</div>
-          <div class="num" id="revenue">$225,000</div>
-          <div class="sub" id="revenue-sub">45 deals × $5,000 LTV</div>
+          <div class="cap">Net client lifetime value added · per quarter</div>
+          <div class="num" id="revenue">$180,000</div>
+          <div class="sub" id="revenue-sub">36 deals × $5,000 LTV (before call cost)</div>
         </div>
 
         <hr class="rule">
@@ -320,17 +329,19 @@
           <div class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
           <div class="node"><span class="v" id="p-booked">225</span><span class="k">Calls booked</span></div>
           <div class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <div class="node"><span class="v" id="p-deals">45</span><span class="k">Deals won</span></div>
+          <div class="node"><span class="v" id="p-held">180</span><span class="k">Qualified held</span></div>
+          <div class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="node"><span class="v" id="p-deals">36</span><span class="k">Deals won</span></div>
         </div>
 
         <hr class="rule">
 
         <div class="over">
-          <div class="cap">Net revenue over time</div>
+          <div class="cap">Net client lifetime value added · over time</div>
           <div class="chips">
-            <div class="chip"><div class="t">6 months</div><div class="a" id="rev6">$450K</div></div>
-            <div class="chip"><div class="t">12 months</div><div class="a" id="rev12">$900K</div></div>
-            <div class="chip"><div class="t">24 months</div><div class="a" id="rev24">$1.8M</div></div>
+            <div class="chip"><div class="t">6 months</div><div class="a" id="rev6">$360K</div></div>
+            <div class="chip"><div class="t">12 months</div><div class="a" id="rev12">$720K</div></div>
+            <div class="chip"><div class="t">24 months</div><div class="a" id="rev24">$1.4M</div></div>
           </div>
         </div>
 
@@ -338,8 +349,9 @@
 
         <div class="metrics">
           <div class="row">
-            <div class="metric"><span class="k">Return on investment</span><span class="v muted" id="roi">–</span></div>
-            <div class="metric"><span class="k">Cost to acquire a client</span><span class="v muted" id="cac">–</span></div>
+            <div class="metric"><span class="k">Quarterly call fee</span><span class="v muted" id="fee">-</span></div>
+            <div class="metric"><span class="k">LTV return on spend</span><span class="v muted" id="roi">-</span></div>
+            <div class="metric"><span class="k">Cost to acquire a client</span><span class="v muted" id="cac">-</span></div>
           </div>
         </div>
       </section>
@@ -350,11 +362,11 @@
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var els = {
-    vol:$('vol'), reply:$('reply'), cb:$('cb'), close:$('close'), ltv:$('ltv'), cost:$('cost'),
+    vol:$('vol'), reply:$('reply'), cb:$('cb'), show:$('show'), close:$('close'), ltv:$('ltv'), cost:$('cost'),
     revenue:$('revenue'), revenueSub:$('revenue-sub'),
-    pEmails:$('p-emails'), pReplies:$('p-replies'), pBooked:$('p-booked'), pDeals:$('p-deals'),
+    pEmails:$('p-emails'), pReplies:$('p-replies'), pBooked:$('p-booked'), pHeld:$('p-held'), pDeals:$('p-deals'),
     rev6:$('rev6'), rev12:$('rev12'), rev24:$('rev24'),
-    roi:$('roi'), cac:$('cac')
+    fee:$('fee'), roi:$('roi'), cac:$('cac')
   };
 
   function n(v){ var x = parseFloat(String(v).replace(/,/g,'')); return isNaN(x) ? 0 : x; }
@@ -362,61 +374,75 @@
   var money = function(x){ return '$' + fmt(x); };
   function moneyCompact(x){
     x = Math.round(x);
-    if (Math.abs(x) >= 1e9) return '$' + (x/1e9).toFixed(x % 1e9 === 0 ? 0 : 1) + 'B';
-    if (Math.abs(x) >= 1e6) return '$' + (x/1e6).toFixed(x % 1e6 === 0 ? 0 : 1) + 'M';
-    if (Math.abs(x) >= 1e3) return '$' + (x/1e3).toFixed(x % 1e3 === 0 ? 0 : 1) + 'K';
-    return money(x);
+    var sign = x < 0 ? '-$' : '$';
+    var a = Math.abs(x);
+    if (a >= 999950000) return sign + (a/1e9).toFixed(1).replace(/\.0$/, '') + 'B';
+    if (a >= 999950)    return sign + (a/1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+    if (a >= 1000)      return sign + (a/1e3).toFixed(1).replace(/\.0$/, '') + 'K';
+    return sign + a.toLocaleString('en-US');
   }
   function moneySigned(x){ x = Math.round(x); return (x<0?'-$':'$') + Math.abs(x).toLocaleString('en-US'); }
 
-  function multiple(x){ return x >= 10 ? Math.round(x) + 'x' : x.toFixed(1) + 'x'; }
+  function multiple(x){ return x >= 9.95 ? Math.round(x) + 'x' : x.toFixed(1) + 'x'; }
 
   function calc(){
-    var vol = n(els.vol.value);
-    var replyP = Math.min(n(els.reply.value), 100) / 100;
-    var cbP    = Math.min(n(els.cb.value), 100) / 100;
-    var closeP = Math.min(n(els.close.value), 100) / 100;
-    var ltv = n(els.ltv.value);
-    var cost = n(els.cost.value);
+    var vol = Math.max(0, n(els.vol.value));
+    var replyP = Math.min(100, Math.max(0, n(els.reply.value))) / 100;
+    var cbP    = Math.min(100, Math.max(0, n(els.cb.value))) / 100;
+    var showP  = Math.min(100, Math.max(0, n(els.show.value))) / 100;
+    var closeP = Math.min(100, Math.max(0, n(els.close.value))) / 100;
+    var ltv = Math.max(0, n(els.ltv.value));
+    var cost = Math.max(0, n(els.cost.value));
 
     var emails  = Math.round(vol * 3);
     var replies = Math.round(emails * replyP);
     var booked  = Math.round(replies * cbP);
-    var deals   = Math.round(booked * closeP);
-    var revenue = deals * ltv;
-    var investment = booked * cost;
-    var netRevenue = revenue - investment;
-    var roi = (investment > 0) ? revenue / investment : null;
+    var held    = Math.round(booked * showP);
+    var deals   = Math.round(held * closeP);
+    var grossLtv = deals * ltv;
+    var investment = held * cost;
+    var netLtv = grossLtv - investment;
+    var roi = (investment > 0) ? grossLtv / investment : null;
     var cac = (investment > 0 && deals > 0) ? investment / deals : null;
 
-    // hero = net revenue added (revenue minus cost per booked call)
-    if (els.revenue.textContent !== moneySigned(netRevenue)){
+    // hero = net client lifetime value added per quarter (gross LTV minus fee for qualified calls held)
+    if (els.revenue.textContent !== moneySigned(netLtv)){
       els.revenue.classList.add('flash');
       setTimeout(function(){ els.revenue.classList.remove('flash'); }, 120);
     }
-    els.revenue.textContent = moneySigned(netRevenue);
-    els.revenueSub.textContent = investment > 0
-      ? fmt(deals) + ' deals × ' + money(ltv) + ' LTV − ' + money(investment) + ' cost'
-      : fmt(deals) + ' deals × ' + money(ltv) + ' LTV';
+    els.revenue.textContent = moneySigned(netLtv);
+    var dealLabel = deals === 1 ? ' deal' : ' deals';
+    var callLabel = held === 1 ? ' held call' : ' held calls';
+    els.revenueSub.textContent = cost > 0
+      ? fmt(deals) + dealLabel + ' × ' + money(ltv) + ' LTV − ' + money(investment) + ' (' + fmt(held) + callLabel + ')'
+      : fmt(deals) + dealLabel + ' × ' + money(ltv) + ' LTV (before call cost)';
 
     els.pEmails.textContent  = fmt(emails);
     els.pReplies.textContent = fmt(replies);
     els.pBooked.textContent  = fmt(booked);
+    els.pHeld.textContent    = fmt(held);
     els.pDeals.textContent   = fmt(deals);
 
-    els.rev6.textContent  = moneyCompact(netRevenue * 2);
-    els.rev12.textContent = moneyCompact(netRevenue * 4);
-    els.rev24.textContent = moneyCompact(netRevenue * 8);
+    els.rev6.textContent  = moneyCompact(netLtv * 2);
+    els.rev12.textContent = moneyCompact(netLtv * 4);
+    els.rev24.textContent = moneyCompact(netLtv * 8);
 
+    if (cost === 0){
+      els.fee.textContent = '-';
+      els.fee.className = 'v muted';
+    } else {
+      els.fee.textContent = money(investment);
+      els.fee.className = 'v';
+    }
     if (roi === null){
-      els.roi.textContent = '–';
+      els.roi.textContent = '-';
       els.roi.className = 'v muted';
     } else {
       els.roi.textContent = multiple(roi);
-      els.roi.className = 'v pos';
+      els.roi.className = roi > 1 ? 'v pos' : 'v';
     }
     if (cac === null){
-      els.cac.textContent = '–';
+      els.cac.textContent = '-';
       els.cac.className = 'v muted';
     } else {
       els.cac.textContent = money(cac);
@@ -432,9 +458,11 @@
       calc();
     });
   });
-  ['reply','cb','close'].forEach(function(k){
+  ['reply','cb','show','close'].forEach(function(k){
     els[k].addEventListener('input', function(e){
       var v = e.target.value.replace(/[^\d.]/g,'');
+      var parts = v.split('.');
+      if (parts.length > 2) v = parts[0] + '.' + parts.slice(1).join('');
       if (parseFloat(v) > 100) v = '100';
       if (e.target.value !== v) e.target.value = v;
       calc();
